@@ -3,7 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>DR. REDAR GIS — منصة نظم المعلومات الجغرافية والتدريب والاستشارات</title>
+  <title>DR. REDAR GIS | Geospatial Advisory & Regional Planning</title>
+  <meta name="description" content="DR. REDAR GIS is a geospatial advisory platform founded by Dr. Redar Nabil, delivering GIS consulting, spatial intelligence, regional and urban planning, institutional GIS solutions, and professional training." />
+  <meta name="theme-color" content="#071b2b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DR. REDAR GIS | Geospatial Advisory & Regional Planning" />
+  <meta property="og:description" content="Turning geospatial data into strategic intelligence." />
+  <meta property="og:site_name" content="DR. REDAR GIS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="light dark" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "DR. REDAR GIS",
+    "description": "Geospatial advisory, GIS consulting, regional planning, spatial analysis and professional GIS training.",
+    "founder": {"@type": "Person", "name": "Dr. Redar Nabil", "jobTitle": "GIS Consultant and Regional Planning Specialist"},
+    "email": "redar.gis86@gmail.com",
+    "areaServed": "Iraq and international clients",
+    "knowsAbout": ["Geographic Information Systems", "Geospatial Intelligence", "Regional Planning", "Urban Planning", "Spatial Analysis"]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -122,6 +142,76 @@
       body.has-bottom-nav {
         padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
       }
+    }
+
+    /* DR. REDAR GIS — refined institutional identity */
+    :root {
+      --surface-bg: #f3f7f8;
+      --card-bg: #ffffff;
+      --text-main: #102536;
+      --text-muted: #526675;
+      --border-soft: #dce6e9;
+    }
+    html.dark {
+      --surface-bg: #071521;
+      --card-bg: #0d2231;
+      --text-main: #f3f8fa;
+      --text-muted: #a9bbc5;
+      --border-soft: #1d3949;
+    }
+    body { font-feature-settings: "kern"; }
+    header {
+      background: rgba(7, 27, 43, .97) !important;
+      border-color: rgba(83, 133, 148, .28) !important;
+      color: #f8fafc;
+    }
+    header #brand-main-name { color: #ffffff !important; letter-spacing: .035em; }
+    header #brand-tagline { color: #b7cbd2 !important; }
+    header nav button { color: #d6e4e9 !important; }
+    header nav button:hover { background: rgba(45, 212, 191, .12) !important; }
+    header nav button.bg-sky-700 { background: #0f766e !important; color: #ffffff !important; }
+    header select, header #theme-toggle-btn {
+      background: #102d3e !important; color: #f1f5f9 !important;
+      border-color: #315365 !important;
+    }
+    header #print-pdf-btn { background: #0f766e !important; }
+    .surface-card {
+      border-radius: 1.25rem;
+      box-shadow: 0 8px 28px rgba(8, 36, 52, .055);
+    }
+    .surface-card:hover { border-color: #9bbec2; }
+    #home > .surface-card:first-child {
+      position: relative; overflow: hidden;
+      color: #f8fafc !important;
+      background: radial-gradient(ellipse at 12% 15%, rgba(45,212,191,.19), transparent 38%),
+                  linear-gradient(120deg, #071b2b 0%, #0d3445 58%, #0e5b59 100%) !important;
+      border: 1px solid rgba(117, 190, 185, .34) !important;
+      box-shadow: 0 18px 50px rgba(7, 27, 43, .16);
+    }
+    #home > .surface-card:first-child:after {
+      content: ""; position: absolute; inset: 0 0 0 auto; width: 38%; pointer-events: none;
+      opacity: .14; background-image: repeating-radial-gradient(ellipse at 70% 45%, transparent 0 17px, #b8e2d9 18px 19px, transparent 20px 34px);
+      mask-image: linear-gradient(90deg, transparent, #000);
+    }
+    #home > .surface-card:first-child > div { position: relative; z-index: 1; }
+    #home #hero-title { color: #ffffff !important; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: .025em; }
+    #home #hero-subtitle { color: #d9e8ec !important; max-width: 58rem; font-size: clamp(.95rem, 1.6vw, 1.12rem); }
+    #home #hero-badge { background: rgba(45,212,191,.12) !important; color: #a7f3e8 !important; border-color: rgba(153,246,228,.28) !important; }
+    #home #hero-primary-cta { background: #0f766e !important; }
+    #home #hero-secondary-cta { background: #e8f5f2 !important; color: #0c4a45 !important; }
+    #home #hero-profile-cta { background: rgba(255,255,255,.1) !important; color: #ffffff !important; border-color: rgba(255,255,255,.25) !important; }
+    main { padding-bottom: 2.5rem; }
+    h1, h2, h3 { text-wrap: pretty; }
+    input, select, textarea, button, a { scroll-margin-top: 7rem; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(20, 184, 166, .55); outline-offset: 2px;
+    }
+    @media (max-width: 767px) {
+      header { position: sticky; }
+      #home > .surface-card:first-child { border-radius: 1.15rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
 
     @media print {
@@ -334,6 +424,24 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" aria-label="Core service pillars">
+        <article class="surface-card rounded-2xl border p-4 sm:p-5">
+          <div class="text-[11px] font-extrabold tracking-wider text-teal-700 dark:text-teal-300 mb-2">01 / ADVISORY</div>
+          <h2 class="font-extrabold text-sm sm:text-base mb-1" data-pillar-title="advisory">الاستشارات والحلول المكانية</h2>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300" data-pillar-desc="advisory">حلول GIS والتحليل المكاني والتخطيط لدعم قرارات المؤسسات والشركات.</p>
+        </article>
+        <article class="surface-card rounded-2xl border p-4 sm:p-5">
+          <div class="text-[11px] font-extrabold tracking-wider text-teal-700 dark:text-teal-300 mb-2">02 / INTELLIGENCE</div>
+          <h2 class="font-extrabold text-sm sm:text-base mb-1" data-pillar-title="intelligence">الذكاء المكاني والتخطيط</h2>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300" data-pillar-desc="intelligence">تحويل البيانات الجغرافية إلى مؤشرات ورؤى قابلة للاستخدام والتطبيق.</p>
+        </article>
+        <article class="surface-card rounded-2xl border p-4 sm:p-5">
+          <div class="text-[11px] font-extrabold tracking-wider text-teal-700 dark:text-teal-300 mb-2">03 / CAPACITY</div>
+          <h2 class="font-extrabold text-sm sm:text-base mb-1" data-pillar-title="capacity">التدريب وبناء القدرات</h2>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300" data-pillar-desc="capacity">برامج تطبيقية للأفراد وفرق العمل والجهات المؤسسية.</p>
+        </article>
       </div>
 
       <div class="space-y-2.5 sm:space-y-3">
@@ -1029,7 +1137,7 @@
           dir: 'rtl',
           langAttr: 'ar',
           brandName: 'DR. REDAR GIS',
-          brandTagline: 'نظم المعلومات الجغرافية • التدريب التطبيقي (ArcGIS Pro) • الاستشارات المكانية',
+          brandTagline: 'الاستشارات الجيومكانية • الذكاء المكاني • التخطيط الإقليمي • التدريب المهني',
           navHome: 'DR. REDAR GIS',
           navProfile: 'الملف التعريفي',
           navCurriculum: 'الدورات التدريبية',
@@ -1043,12 +1151,12 @@
           printBtn: 'طباعة / PDF',
           themeDark: 'داكن',
           themeLight: 'نهاري',
-          heroBadge: 'منصة نظم المعلومات الجغرافية والتدريب والاستشارات المكانية',
+          heroBadge: 'منصة استشارية متخصصة أسسها د. ريدار نبيل',
           heroTitle: 'DR. REDAR GIS',
           heroSubtitle:
-            'منصة متكاملة لبناء القدرات المكانية في بيئة GIS، تقديم الدورات التدريبية التطبيقية، وحجز الاستشارات المكانية للجهات والأفراد.',
-          heroPrimaryCta: 'استكشف الدورات التدريبية',
-          heroSecondaryCta: 'احجز استشارة مكانية',
+            'نحوّل البيانات الجغرافية إلى معرفة مكانية وحلول عملية تدعم التخطيط وصناعة القرار. نقدم الاستشارات الجيومكانية، والتحليل المكاني، وحلول GIS المؤسسية، إلى جانب التدريب المهني وبناء القدرات.',
+          heroPrimaryCta: 'استكشف حلولنا وخدماتنا',
+          heroSecondaryCta: 'اطلب استشارة مؤسسية',
           heroProfileCta: 'الملف التعريفي للمؤسس',
           quickPathsTitle: 'مسارات الدخول السريع للمنصة',
           quickPaths: [
@@ -1075,9 +1183,9 @@
             },
           ],
           founderName: 'د. ریدار نبیل',
-          founderHeadline: 'مستشار GIS',
+          founderHeadline: 'مستشار نظم المعلومات الجغرافية والتخطيط الإقليمي | المؤسس والمدير الفني',
           founderBio:
-            'استشاري GIS ومتخصص في التخطيط الإقليمي، مع خبرة في نظم المعلومات الجغرافية، التحليل المكاني، التخطيط الحضري، وبناء القدرات المؤسسية والمهنية عبر برامج تدريبية تطبيقية مبنية على ArcGIS Pro وخدمات استشارية للجهات الحكومية والمنظمات والقطاع الخاص.',
+            'د. ريدار نبيل، حاصل على الدكتوراه في التخطيط الإقليمي، ومستشار في نظم المعلومات الجغرافية والتحليل المكاني. يقود DR. REDAR GIS بوصفها منصة استشارية تجمع الخبرة الأكاديمية والتطبيق العملي لتطوير حلول مكانية للمؤسسات والقطاع الخاص، مع برامج تدريب وبناء قدرات متخصصة.',
           coursePill: 'إعلان دورة تدريبية • 20 ساعة / 5 أيام',
           courseScheduleMeta: '5 أيام × 4 ساعات',
           coursePromoTitle: 'سجل في الدورة التدريبية',
@@ -1686,7 +1794,7 @@
           dir: 'ltr',
           langAttr: 'en',
           brandName: 'DR. REDAR GIS',
-          brandTagline: 'GIS • Practical ArcGIS Pro Training • Spatial Advisory',
+          brandTagline: 'Geospatial Advisory • Spatial Intelligence • Regional Planning • Professional Training',
           navHome: 'DR. REDAR GIS',
           navProfile: 'Profile',
           navCurriculum: 'Training Course',
@@ -1700,41 +1808,41 @@
           printBtn: 'Print / PDF',
           themeDark: 'Dark',
           themeLight: 'Light',
-          heroBadge: 'GIS Training, Spatial Advisory & Capacity Building Platform',
+          heroBadge: 'An independent geospatial advisory platform founded by Dr. Redar Nabil',
           heroTitle: 'DR. REDAR GIS',
           heroSubtitle:
-            'An integrated platform for spatial capacity building in a GIS environment, delivering practical training courses, and booking spatial advisory for organizations and individuals.',
-          heroPrimaryCta: 'Explore Training Courses',
-          heroSecondaryCta: 'Book Spatial Advisory',
+            'We turn geospatial data into actionable intelligence for planning and decision-making. Our work brings together GIS advisory, spatial analysis, institutional geospatial solutions, regional planning, and professional capacity development.',
+          heroPrimaryCta: 'Explore Our Solutions',
+          heroSecondaryCta: 'Request an Advisory',
           heroProfileCta: 'Founder Profile',
           quickPathsTitle: 'Quick Platform Navigation',
           quickPaths: [
             {
               key: 'profile',
-              badge: 'Profile & Expertise',
-              title: 'Profile & Methodology',
-              desc: 'Explore Dr. Redar Nabil’s profile, core expertise, KPIs, and PDF profile.',
+              badge: 'Founder & Technical Leadership',
+              title: 'Meet the Founder',
+              desc: 'Explore Dr. Redar Nabil’s academic background, professional experience, and areas of expertise.',
               cta: 'Open Profile',
             },
             {
               key: 'curriculum',
-              badge: '20 Hours • 5 Days',
-              title: 'Training Courses (ArcGIS Pro)',
-              desc: 'Browse the 5-day syllabus, grade calculator, and instructor/trainee checklist.',
+              badge: 'Professional Development',
+              title: 'GIS Academy & Training',
+              desc: 'Explore practical ArcGIS Pro training, structured learning outcomes, assessment tools, and institutional capacity building.',
               cta: 'Open Training Course',
             },
             {
               key: 'advisory',
-              badge: 'Advisory & Booking',
-              title: 'Advisory Services & Enrollment',
-              desc: 'Submit a monthly course application or book a multi-level spatial advisory session.',
+              badge: 'Institutional & Business Solutions',
+              title: 'GIS Advisory & Solutions',
+              desc: 'Request spatial analysis, GIS database support, planning advice, project review, or an institutional consultation.',
               cta: 'Open Advisory & Booking',
             },
           ],
           founderName: 'Dr. Redar Nabil',
-          founderHeadline: 'GIS Consultant',
+          founderHeadline: 'GIS Consultant & Regional Planning Specialist | Founder and Technical Director',
           founderBio:
-            'GIS Consultant and Regional Planning Specialist, experienced in Geographic Information Systems (GIS), spatial analysis, urban planning, and institutional capacity building through hands-on ArcGIS Pro training and advisory services.',
+            'Dr. Redar Nabil holds a PhD in Regional Planning and works across GIS consulting, spatial analysis, and planning. He founded DR. REDAR GIS as a specialist advisory platform that connects academic knowledge with applied geospatial solutions for institutions and businesses, alongside professional training and capacity development.',
           coursePill: 'Course Announcement • 20 Hours / 5 Days',
           courseScheduleMeta: '5 Days × 4 Hours',
           coursePromoTitle: 'Enroll in the Training Course',
@@ -2443,6 +2551,35 @@
         setTextById('hero-secondary-cta', t.heroSecondaryCta);
         setTextById('hero-profile-cta', t.heroProfileCta);
         setTextById('quick-paths-title', t.quickPathsTitle);
+        const pillarCopyByLanguage = {
+          ar: {
+            advisory: ['الاستشارات والحلول المكانية', 'حلول GIS والتحليل المكاني والتخطيط لدعم قرارات المؤسسات والشركات.'],
+            intelligence: ['الذكاء المكاني والتخطيط', 'تحويل البيانات الجغرافية إلى مؤشرات ورؤى قابلة للاستخدام والتطبيق.'],
+            capacity: ['التدريب وبناء القدرات', 'برامج تطبيقية للأفراد وفرق العمل والجهات المؤسسية.']
+          },
+          en: {
+            advisory: ['GIS Advisory & Solutions', 'Practical GIS, spatial analysis and planning solutions for institutional and business decisions.'],
+            intelligence: ['Spatial Intelligence & Planning', 'Turning geospatial data into actionable insights, indicators and planning evidence.'],
+            capacity: ['Training & Capacity Development', 'Applied learning programmes for professionals, teams and institutions.']
+          },
+          ku_badini: {
+            advisory: ['راوێژکاری و چارەسەرێن جوگرافی', 'چارەسەرێن GIS، شیکرنا جهی و پلاندانان بۆ پشتەڤانیکرنا بڕیارێن دامەزراوان و کۆمپانیایان.'],
+            intelligence: ['زانیاریا جهی و پلاندانان', 'گوهۆڕینا داتایێن جوگرافی بۆ نیشاندەر و تێگەهشتنێن کارپێکرنێ و پلاندانانێ.'],
+            capacity: ['راهێنان و پەرەپێدانا شیانان', 'بەرنامەیێن پراکتیکی بۆ پسپۆران، تیم و دامەزراوان.']
+          },
+          ku_sorani: {
+            advisory: ['ڕاوێژکاری و چارەسەرە شوێنییەکان', 'چارەسەرەکانی GIS، شیکاری شوێنی و پلانداڕێژی بۆ پشتگیری بڕیارەکانی دامەزراوە و کۆمپانیاکان.'],
+            intelligence: ['ژیریی شوێنی و پلانداڕێژی', 'گۆڕینی داتای جوگرافی بۆ نیشاندەر و تێگەیشتنی بەکارهێنراو لە بڕیاردان و پلانداڕێژیدا.'],
+            capacity: ['ڕاهێنان و پەرەپێدانی تواناکان', 'بەرنامەی پراکتیکی بۆ پسپۆڕان، تیمەکان و دامەزراوەکان.']
+          }
+        };
+        const pillarCopy = pillarCopyByLanguage[state.lang] || pillarCopyByLanguage.ar;
+        Object.entries(pillarCopy).forEach(([key, copy]) => {
+          const title = document.querySelector(`[data-pillar-title="${key}"]`);
+          const desc = document.querySelector(`[data-pillar-desc="${key}"]`);
+          if (title) title.textContent = copy[0];
+          if (desc) desc.textContent = copy[1];
+        });
 
         const pathsGrid = document.getElementById('quick-paths-grid');
         if (pathsGrid && Array.isArray(t.quickPaths)) {
@@ -2844,7 +2981,7 @@
         });
 
         document.getElementById('hero-primary-cta')?.addEventListener('click', () => {
-          navigateToPage('curriculum', { scroll: true, updateHash: true });
+          navigateToPage('advisory', { scroll: true, updateHash: true });
         });
 
         document.getElementById('hero-secondary-cta')?.addEventListener('click', () => {
