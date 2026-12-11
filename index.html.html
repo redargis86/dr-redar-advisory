@@ -1,0 +1,3768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DR. REDAR GIS Consultant — منصة استشارية متخصصة في نظم المعلومات الجغرافية والتخطيط المكاني</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans Arabic', 'Noto Naskh Arabic', 'Cairo', 'Inter', 'system-ui', 'sans-serif'],
+            ku: ['Noto Naskh Arabic', 'Noto Sans Arabic', 'Cairo', 'system-ui', 'sans-serif'],
+            en: ['Inter', 'Noto Sans Arabic', 'Cairo', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --surface-bg: #f1f6fa;
+      --card-bg: #ffffff;
+      --text-main: #0b192c;
+      --text-muted: #425872;
+      --border-soft: #d6e4f0;
+      --grid-line: rgba(2, 132, 199, 0.045);
+      --glow-primary: rgba(2, 132, 199, 0.08);
+      --glow-secondary: rgba(13, 148, 136, 0.07);
+    }
+
+    html.dark {
+      --surface-bg: #061120;
+      --card-bg: #0d1e35;
+      --text-main: #f0f7ff;
+      --text-muted: #93b0cc;
+      --border-soft: #1b3454;
+      --grid-line: rgba(56, 189, 248, 0.05);
+      --glow-primary: rgba(14, 165, 233, 0.12);
+      --glow-secondary: rgba(20, 184, 166, 0.09);
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--surface-bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--glow-primary), transparent 38%),
+        radial-gradient(circle at 88% 12%, var(--glow-secondary), transparent 36%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+      background-position: 0 0, 0 0, center top, center top;
+      color: var(--text-main);
+      text-rendering: optimizeLegibility;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[lang="ku"] body,
+    html[lang="ckb"] body,
+    html[lang="kmr"] body {
+      font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Cairo', system-ui, sans-serif;
+      letter-spacing: 0;
+      word-spacing: 0.04em;
+      line-height: 1.85;
+    }
+
+    html[lang="ku"] *,
+    html[lang="ckb"] *,
+    html[lang="kmr"] * {
+      letter-spacing: 0 !important;
+      font-variant-ligatures: normal;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-enter {
+      animation: pageEnter 0.26s ease-out both;
+    }
+
+    .surface-card {
+      background-color: var(--card-bg);
+      border-color: var(--border-soft);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    @media (hover: hover) {
+      .surface-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 32px -12px rgba(2, 132, 199, 0.18);
+      }
+    }
+
+    .hero-panel {
+      background:
+        linear-gradient(135deg, rgba(2, 132, 199, 0.07) 0%, rgba(255, 255, 255, 0) 50%),
+        linear-gradient(225deg, rgba(13, 148, 136, 0.07) 0%, rgba(255, 255, 255, 0) 52%),
+        var(--card-bg);
+    }
+
+    html.dark .hero-panel {
+      background:
+        linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(13, 30, 53, 0) 50%),
+        linear-gradient(225deg, rgba(20, 184, 166, 0.1) 0%, rgba(13, 30, 53, 0) 52%),
+        var(--card-bg);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media (max-width: 767px) {
+      .mobile-hidden-page {
+        display: none !important;
+      }
+      body.has-bottom-nav {
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+        padding-bottom: 0 !important;
+      }
+      .no-print,
+      #mobile-bottom-nav,
+      #scroll-to-top-btn,
+      #advisory-levels-dropdown-menu {
+        display: none !important;
+      }
+      .mobile-hidden-page {
+        display: block !important;
+      }
+      section[data-page] {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        break-inside: avoid-page;
+        margin-bottom: 18px;
+      }
+      .card-print {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="has-bottom-nav min-h-screen antialiased selection:bg-sky-200 selection:text-sky-950 dark:selection:bg-sky-800 dark:selection:text-white">
+
+  <!-- الشريط العلوي الرئيسي (الهيدر) المتجاوب للموبايل والكمبيوتر -->
+  <header id="main-site-header" class="sticky top-0 z-40 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3 space-y-2.5">
+      <!-- الصف العلوي: اللوغو + الاسم الرئيسي + الوصف، والأزرار الثلاثة -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+        <!-- اللوغو واسم المنصة والوصف -->
+        <button
+          type="button"
+          data-page-link="home"
+          class="flex items-center gap-2.5 sm:gap-3 text-start group cursor-pointer focus:outline-none min-w-0 w-full sm:w-auto"
+        >
+          <span
+            class="shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sky-700 via-sky-600 to-teal-600 text-white shadow-sm flex flex-col items-center justify-center border border-sky-400/30 group-hover:scale-[1.03] transition"
+            aria-hidden="true"
+          >
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 mb-0.5 text-sky-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 3 21 8.5 12 14 3 8.5 12 3" />
+              <polyline points="3 13 12 18.5 21 13" />
+            </svg>
+            <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider leading-none">GIS</span>
+          </span>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span
+                id="brand-main-name"
+                class="text-sm sm:text-base md:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-sky-700 dark:group-hover:text-sky-400 transition truncate"
+              >
+                DR. REDAR GIS Consultant
+              </span>
+            </div>
+            <p
+              id="brand-tagline"
+              class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 line-clamp-1 sm:truncate"
+            >
+              منصة استشارية متخصصة في GIS • الذكاء المكاني • التخطيط الإقليمي • التدريب التطبيقي
+            </p>
+          </div>
+        </button>
+
+        <!-- الأزرار الثلاثة: اللغة، الوضع النهاري/الداكن، الطباعة/PDF -->
+        <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 shrink-0 w-full sm:w-auto">
+          <label for="lang-select" class="sr-only">اختيار اللغة</label>
+          <select
+            id="lang-select"
+            aria-label="اختيار اللغة"
+            class="w-full sm:w-auto px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"
+          >
+            <option value="ar">العربية</option>
+            <option value="ku_badini">باديني</option>
+            <option value="ku_sorani">سۆرانی</option>
+            <option value="en">English</option>
+          </select>
+
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            class="w-full sm:w-auto px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition cursor-pointer text-center whitespace-nowrap"
+          >
+            داكن
+          </button>
+
+          <button
+            id="print-pdf-btn"
+            type="button"
+            class="w-full sm:w-auto px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-700 hover:bg-sky-800 text-white shadow-sm transition cursor-pointer text-center whitespace-nowrap"
+          >
+            طباعة / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- القائمة الرئيسية للتنقل بين الصفحات -->
+      <nav aria-label="القائمة الرئيسية" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button
+          type="button"
+          data-page-link="home"
+          data-nav-btn="home"
+          class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer shrink-0"
+        >
+          <span
+            class="shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-sky-600/20 border border-current/25 flex items-center justify-center"
+            aria-hidden="true"
+          >
+            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="12 3 21 8.5 12 14 3 8.5 12 3" />
+              <polyline points="3 13 12 18.5 21 13" />
+            </svg>
+          </span>
+          <span data-nav-label="home">Dr. Redar GIS Consultant</span>
+        </button>
+
+        <button
+          type="button"
+          data-page-link="profile"
+          data-nav-btn="profile"
+          class="px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer shrink-0"
+        >
+          الملف التعريفي
+        </button>
+
+        <!-- زر واحد فقط للخدمات الاستشارية مع سهم يفتح قائمة المستويات المنسدلة -->
+        <div id="advisory-dropdown-wrapper" class="shrink-0">
+          <div class="inline-flex items-stretch rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shadow-xs shrink-0">
+            <button
+              id="advisory-main-nav-btn"
+              type="button"
+              data-nav-btn="advisory"
+              class="px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer"
+            >
+              الخدمات الاستشارية
+            </button>
+            <button
+              id="advisory-arrow-toggle-btn"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="advisory-levels-dropdown-menu"
+              title="مستويات الاستشارات"
+              class="px-2.5 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer border-s border-current/15 flex items-center justify-center"
+            >
+              <svg id="advisory-arrow-icon" class="w-3.5 h-3.5 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-page-link="curriculum"
+          data-nav-btn="curriculum"
+          class="px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer shrink-0"
+        >
+          الدورات التدريبية
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- قائمة مستويات الاستشارات المنسدلة العائمة -->
+  <div
+    id="advisory-levels-dropdown-menu"
+    role="menu"
+    aria-labelledby="advisory-arrow-toggle-btn"
+    class="hidden fixed z-50 w-72 sm:w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-1.5 space-y-1 no-print"
+  ></div>
+
+  <!-- المحتوى الرئيسي للمنصة -->
+  <main id="app-main" class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6 sm:space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة الأولى: المنصة الاستشارية المتخصصة (#home)                    -->
+    <!-- ===================================================================== -->
+    <section id="home" data-page="home" class="space-y-5 sm:space-y-6">
+      <!-- الهوية المؤسسية والتموضع الاستراتيجي -->
+      <div class="hero-panel surface-card card-print rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800/90 p-5 sm:p-8 shadow-sm relative overflow-hidden">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5 sm:gap-6">
+          <div class="space-y-2.5 sm:space-y-3 min-w-0 flex-1">
+            <span
+              id="hero-badge"
+              class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-sky-50/90 dark:bg-sky-950/90 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/80"
+            >
+              منصة استشارية متخصصة • نظم المعلومات الجغرافية والذكاء المكاني والتخطيط الإقليمي
+            </span>
+            <h1
+              id="hero-title"
+              class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight break-words"
+            >
+              DR. REDAR GIS Consultant
+            </h1>
+            <p
+              id="hero-subtitle"
+              class="text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl"
+            >
+              منصة استشارية متخصصة في نظم المعلومات الجغرافية (GIS)، الذكاء المكاني، والتخطيط الإقليمي لدعم الجهات والمشاريع والقرارات المكانية، مع أنشطة تدريبية مكملة.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap xl:flex-nowrap items-stretch sm:items-center gap-2.5 shrink-0 no-print">
+            <button
+              id="hero-proposal-cta"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-l from-sky-700 to-sky-600 hover:from-sky-800 hover:to-sky-700 text-white shadow-sm hover:shadow transition cursor-pointer text-center whitespace-nowrap"
+            >
+              طلب عرض فني ومالي
+            </button>
+            <button
+              id="hero-secondary-cta"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-l from-teal-700 to-teal-600 hover:from-teal-800 hover:to-teal-700 text-white shadow-sm hover:shadow transition cursor-pointer text-center whitespace-nowrap"
+            >
+              احجز استشارة مكانية
+            </button>
+            <button
+              id="hero-primary-cta"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100/90 hover:bg-slate-200/90 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200/90 dark:border-slate-700 transition cursor-pointer text-center whitespace-nowrap"
+            >
+              التدريب التطبيقي (مكمل)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- الخدمات الاستشارية: GIS، الذكاء المكاني، والتخطيط الإقليمي -->
+      <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-7 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 id="core-services-heading" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              الخدمات الاستشارية المتخصصة
+            </h2>
+            <p id="core-services-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+              حلول استشارية وهندسية متكاملة في نظم المعلومات الجغرافية، الذكاء المكاني، والتخطيط الإقليمي.
+            </p>
+          </div>
+          <button
+            id="btn-open-advisory-from-home"
+            type="button"
+            class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/80 dark:hover:bg-sky-900/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 transition cursor-pointer no-print"
+          >
+            استعراض المستويات والنماذج
+          </button>
+        </div>
+        <div id="core-services-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5"></div>
+      </div>
+
+      <!-- المشاريع والأعمال المنفذة -->
+      <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-7 shadow-sm space-y-4">
+        <div>
+          <h2 id="projects-heading" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white">
+            المشاريع والأعمال المنفذة
+          </h2>
+          <p id="projects-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+            نماذج من المخرجات والخرائط والتحليلات المكانية والنتائج التطبيقية للمشاريع والجهات.
+          </p>
+        </div>
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5"></div>
+      </div>
+
+      <!-- منهجية العمل والحلول المؤسسية -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <h2 id="work-methodology-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+              منهجية العمل الاستشاري
+            </h2>
+            <p id="work-methodology-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+              مراحل واضحة تبدأ من استقبال المشروع وتحليل المشكلة وصولاً إلى تقديم الحل المكاني والنتائج.
+            </p>
+          </div>
+          <div id="work-methodology-steps" class="space-y-2.5"></div>
+        </div>
+
+        <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <h2 id="institutional-solutions-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+              الحلول المؤسسية حسب نوع الجهة
+            </h2>
+            <p id="institutional-solutions-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+              خدمات موجهة للحكومة والمنظمات والقطاع الخاص وفق طبيعة العمليات واتخاذ القرار.
+            </p>
+          </div>
+          <div id="institutional-solutions-grid" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- بطاقات مسارات الدخول السريع -->
+      <div class="space-y-2.5 sm:space-y-3">
+        <h2
+          id="quick-paths-title"
+          class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white px-1"
+        >
+          مسارات الدخول السريع للمنصة
+        </h2>
+        <div id="quick-paths-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة الثانية: الملف التعريفي (#profile)                              -->
+    <!-- ===================================================================== -->
+    <section id="profile" data-page="profile" class="space-y-5 sm:space-y-6">
+      <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-8 shadow-sm space-y-5 sm:space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 sm:gap-6">
+          <div class="space-y-2.5 sm:space-y-3 max-w-3xl">
+            <span
+              id="role-badge"
+              class="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800"
+            >
+              Founder &amp; Principal Geospatial Consultant
+            </span>
+            <h2
+              id="founder-name"
+              class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"
+            >
+              د. ریدار نبیل عبدالرحمن
+            </h2>
+            <p
+              id="founder-headline"
+              class="text-xs sm:text-base font-bold text-sky-700 dark:text-sky-400"
+            >
+              Founder &amp; Principal Geospatial Consultant — DR. REDAR GIS Consultant
+            </p>
+            <p
+              id="founder-bio"
+              class="text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"
+            >
+              يقود د. ریدار المنصة الاستشارية بصفته Founder &amp; Principal Geospatial Consultant المتخصص في نظم المعلومات الجغرافية (GIS)، الذكاء المكاني، والتخطيط الإقليمي والحضري للجهات الحكومية والمنظمات والقطاع الخاص، مع أنشطة تدريبية مكملة على ArcGIS Pro.
+            </p>
+          </div>
+
+          <!-- بطاقة إعلان الدورة السريعة وروابط ملف البروفايل -->
+          <div class="w-full lg:w-80 shrink-0 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span
+                id="course-pill"
+                class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
+              >
+                نشاط تدريبي مكمل • 20 ساعة / 5 أيام
+              </span>
+              <span id="course-schedule-meta" class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">
+                5 أيام × 4 ساعات
+              </span>
+            </div>
+            <h3 id="course-promo-title" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+              سجل في الدورة التدريبية
+            </h3>
+            <p id="course-promo-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              دورة تطبيقية مكملة في أساسيات نظم المعلومات الجغرافية باستخدام ArcGIS Pro (حضوري أو أونلاين) مع مشروع تطبيقي نهائي وتقييم عملي.
+            </p>
+            <div class="pt-1 flex flex-wrap gap-2 no-print">
+              <button
+                id="btn-jump-booking"
+                type="button"
+                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-sky-700 hover:bg-sky-800 text-white transition cursor-pointer text-center"
+              >
+                طلب عرض / استشارة / دورة
+              </button>
+            </div>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-2 text-xs no-print">
+              <a
+                id="pdf-view-link"
+                href="./DR_REDAR_GIS_Advisory_Profile_EN.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg font-bold bg-white dark:bg-slate-900 text-sky-700 dark:text-sky-400 border border-slate-200 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-slate-800 transition text-center truncate"
+              >
+                فتح البروفايل (PDF)
+              </a>
+              <a
+                id="pdf-download-link"
+                href="./DR_REDAR_GIS_Advisory_Profile_EN.pdf"
+                download="DR_REDAR_GIS_Advisory_Profile_EN.pdf"
+                class="px-3 py-1.5 rounded-lg font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-center truncate"
+              >
+                تحميل PDF
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- المؤشرات الرئيسية -->
+        <div id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 pt-1 sm:pt-2"></div>
+      </div>
+
+      <!-- مجالات الخبرة والمنهجية -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 space-y-3 sm:space-y-4">
+          <h3 id="expertise-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+            مجالات الخبرة والتخصص
+          </h3>
+          <div id="expertise-list" class="space-y-2.5 sm:space-y-3"></div>
+        </div>
+
+        <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 space-y-3 sm:space-y-4">
+          <h3 id="methodology-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+            المنهجية التدريبية ونظام التقييم (النشاط المكمل)
+          </h3>
+          <div id="methodology-bars" class="space-y-3"></div>
+          <div id="assessment-pills" class="flex flex-wrap gap-1.5 sm:gap-2 pt-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة الثالثة: الخدمات الاستشارية، العروض، الحجز والتسجيل (#advisory)-->
+    <!-- ===================================================================== -->
+    <section id="advisory" data-page="advisory" class="space-y-5 sm:space-y-6">
+      <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-8 space-y-5 sm:space-y-6">
+        <div class="space-y-1.5">
+          <span
+            id="advisory-badge"
+            class="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800"
+          >
+            الخدمات الاستشارية والعروض والتقديم
+          </span>
+          <h2 id="advisory-title" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            الخدمات الاستشارية، طلب العروض الفنية والمالية، وحجز الجلسات
+          </h2>
+          <p id="advisory-subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            اختر المستوى الاستشاري المناسب، أو قدّم طلب عرض فني ومالي للمشاريع المؤسسية، أو احجز جلسة استشارية، أو سجّل في الدورة التدريبية المكملة.
+          </p>
+        </div>
+
+        <!-- بطاقات المستويات الاستشارية الأربعة -->
+        <div id="advisory-levels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+
+      <!-- بوابة النماذج الثلاثة: عرض فني ومالي / حجز استشارة / طلب دورة تدريبية -->
+      <div id="booking-portal" class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-8 space-y-5 sm:space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h3 id="booking-portal-heading" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              بوابة العروض والحجز والتقديم المباشر
+            </h3>
+            <p id="booking-portal-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              يتم إرسال الطلبات مباشرة إلى البريد المعتمد (redar.gis86@gmail.com) مع إمكانية الإرسال عبر البريد أو نسخ الملخص.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 no-print w-full lg:w-auto">
+            <button
+              id="tab-proposal-form"
+              type="button"
+              class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-center"
+            >
+              طلب عرض فني ومالي
+            </button>
+            <button
+              id="tab-advisory-form"
+              type="button"
+              class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-center"
+            >
+              حجز استشارة مكانية
+            </button>
+            <button
+              id="tab-course-form"
+              type="button"
+              class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-center"
+            >
+              طلب دورة تدريبية
+            </button>
+          </div>
+        </div>
+
+        <!-- صندوق الرسائل والتنبيهات -->
+        <div
+          id="form-feedback-box"
+          role="status"
+          aria-live="polite"
+          class="hidden rounded-2xl p-4 text-xs sm:text-sm font-bold border space-y-2"
+        ></div>
+
+        <!-- الفورم الأول: طلب عرض فني ومالي -->
+        <form
+          id="proposal-request-form"
+          action="https://formsubmit.co/ajax/redar.gis86@gmail.com"
+          method="POST"
+          class="space-y-4"
+        >
+          <input type="hidden" name="_subject" value="طلب عرض فني ومالي — DR. REDAR GIS Consultant" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="request_type" value="technical_financial_proposal" />
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+            <div>
+              <label id="lbl-p-name" for="p-name" class="block text-xs font-extrabold mb-1.5">
+                الاسم / اسم الجهة الطالبة للعرض *
+              </label>
+              <input
+                id="p-name"
+                name="entity_name"
+                type="text"
+                required
+                placeholder="مثال: هيئة التخطيط / منظمة / شركة"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+
+            <div>
+              <label id="lbl-p-email" for="p-email" class="block text-xs font-extrabold mb-1.5">
+                البريد الإلكتروني الرسمي *
+              </label>
+              <input
+                id="p-email"
+                name="email"
+                type="email"
+                required
+                placeholder="procurement@organization.org"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+
+            <div>
+              <label id="lbl-p-phone" for="p-phone" class="block text-xs font-extrabold mb-1.5">
+                رقم الهاتف / واتساب
+              </label>
+              <input
+                id="p-phone"
+                name="phone"
+                type="tel"
+                placeholder="+964 7XX XXX XXXX"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            <div>
+              <label id="lbl-p-sector" for="p-sector" class="block text-xs font-extrabold mb-1.5">
+                قطاع الجهة *
+              </label>
+              <select
+                id="p-sector"
+                name="client_sector"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              >
+                <option value="government">جهة حكومية / بلدية</option>
+                <option value="ngo">منظمة / وكالة دولية</option>
+                <option value="private">قطاع خاص / شركات ومكاتب</option>
+                <option value="academic">مؤسسة أكاديمية / بحثية</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="lbl-p-service" for="p-service" class="block text-xs font-extrabold mb-1.5">
+                مجال الخدمة الاستشارية *
+              </label>
+              <select
+                id="p-service"
+                name="service_domain"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              >
+                <option value="gis_systems">نظم المعلومات الجغرافية (GIS) وقواعد البيانات</option>
+                <option value="spatial_intelligence">الذكاء المكاني والتحليل الجغرافي المتقدم</option>
+                <option value="regional_planning">التخطيط الإقليمي والحضري والمكاني</option>
+                <option value="institutional_capacity">حلول مؤسسية وبناء قدرات متكامل</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="lbl-p-timeline" for="p-timeline" class="block text-xs font-extrabold mb-1.5">
+                الإطار الزمني المستهدف *
+              </label>
+              <input
+                id="p-timeline"
+                name="target_timeline"
+                type="month"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+
+            <div>
+              <label id="lbl-p-deliverable" for="p-deliverable" class="block text-xs font-extrabold mb-1.5">
+                نوع العرض المطلوب *
+              </label>
+              <select
+                id="p-deliverable"
+                name="proposal_type"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              >
+                <option value="technical_and_financial">عرض فني ومالي متكامل</option>
+                <option value="technical_scope">تصور فني ونطاق عمل (ToR)</option>
+                <option value="framework_agreement">اتفاقية إطارية / استشارة مستمرة</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label id="lbl-p-scope" for="p-scope" class="block text-xs font-extrabold mb-1.5">
+              ملخص المشروع، المخرجات المطلوبة، والبيانات المتاحة *
+            </label>
+            <textarea
+              id="p-scope"
+              name="project_scope"
+              rows="3"
+              required
+              placeholder="وضح أهداف المشروع، المنطقة الجغرافية، المخرجات المتوقعة (خرائط، تقارير، قواعد بيانات، تحليلات)، والموعد النهائي..."
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1 no-print">
+            <button
+              id="btn-submit-proposal"
+              type="submit"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-700 hover:bg-sky-800 text-white shadow-sm transition cursor-pointer text-center"
+            >
+              إرسال طلب العرض الفني والمالي
+            </button>
+            <button
+              id="btn-copy-proposal"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition cursor-pointer text-center"
+            >
+              نسخ ملخص العرض
+            </button>
+            <a
+              id="btn-mailto-proposal"
+              href="mailto:redar.gis86@gmail.com"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition text-center"
+            >
+              إرسال عبر البريد مباشرة
+            </a>
+          </div>
+        </form>
+
+        <!-- الفورم الثاني: حجز استشارة مكانية -->
+        <form
+          id="advisory-booking-form"
+          action="https://formsubmit.co/ajax/redar.gis86@gmail.com"
+          method="POST"
+          class="hidden space-y-4"
+        >
+          <input type="hidden" name="_subject" value="طلب حجز استشارة مكانية — DR. REDAR GIS Consultant" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="request_type" value="spatial_advisory" />
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+            <div>
+              <label id="lbl-a-name" for="a-name" class="block text-xs font-extrabold mb-1.5">
+                الاسم الكامل / اسم الجهة *
+              </label>
+              <input
+                id="a-name"
+                name="client_name"
+                type="text"
+                required
+                placeholder="مثال: د. ریدار / مديرية التخطيط"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+
+            <div>
+              <label id="lbl-a-email" for="a-email" class="block text-xs font-extrabold mb-1.5">
+                البريد الإلكتروني *
+              </label>
+              <input
+                id="a-email"
+                name="email"
+                type="email"
+                required
+                placeholder="client@organization.org"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+
+            <div>
+              <label id="lbl-a-phone" for="a-phone" class="block text-xs font-extrabold mb-1.5">
+                رقم الهاتف / واتساب
+              </label>
+              <input
+                id="a-phone"
+                name="phone"
+                type="tel"
+                placeholder="+964 7XX XXX XXXX"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+            <div>
+              <label id="lbl-a-level" for="a-level" class="block text-xs font-extrabold mb-1.5">
+                المستوى الاستشاري المطلوب *
+              </label>
+              <select
+                id="a-level"
+                name="advisory_level"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              >
+                <option value="level_1_quick">المستوى 1: جلسة استشارية سريعة وتوجيهية (60 دقيقة)</option>
+                <option value="level_2_technical">المستوى 2: مراجعة فنية لبيانات أو مشروع GIS</option>
+                <option value="level_3_study">المستوى 3: دراسة تحليل مكاني / تخطيط إقليمي وحضري</option>
+                <option value="level_4_institutional">المستوى 4: استشارة مؤسسية وبناء قدرات لجهة أو فريق</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="lbl-a-date" for="a-date" class="block text-xs font-extrabold mb-1.5">
+                التاريخ المقترح للجلسة *
+              </label>
+              <input
+                id="a-date"
+                name="preferred_date"
+                type="date"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+
+            <div>
+              <label id="lbl-a-format" for="a-format" class="block text-xs font-extrabold mb-1.5">
+                نمط الجلسة الاستشارية *
+              </label>
+              <select
+                id="a-format"
+                name="session_format"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              >
+                <option value="online_meeting">اجتماع أونلاين (Zoom / Google Meet / Teams)</option>
+                <option value="written_review">مراجعة فنية وتقرير مكتوب</option>
+                <option value="on_site">لقاء حضوري / زيارة ميدانية أو مؤسسية</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label id="lbl-a-brief" for="a-brief" class="block text-xs font-extrabold mb-1.5">
+              ملخص التحدي المكاني أو نطاق الاستشارة *
+            </label>
+            <textarea
+              id="a-brief"
+              name="consultation_brief"
+              rows="3"
+              required
+              placeholder="اشرح باختصار طبيعة المشروع أو البيانات المكانية أو القرار المطلوب دعمه..."
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1 no-print">
+            <button
+              id="btn-submit-advisory"
+              type="submit"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-700 hover:bg-teal-800 text-white shadow-sm transition cursor-pointer text-center"
+            >
+              إرسال طلب حجز الاستشارة
+            </button>
+            <button
+              id="btn-copy-advisory"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition cursor-pointer text-center"
+            >
+              نسخ ملخص الاستشارة
+            </button>
+            <a
+              id="btn-mailto-advisory"
+              href="mailto:redar.gis86@gmail.com"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition text-center"
+            >
+              إرسال عبر البريد مباشرة
+            </a>
+          </div>
+        </form>
+
+        <!-- الفورم الثالث: تقديم طلب دورة تدريبية (نشاط مكمل) -->
+        <form
+          id="course-application-form"
+          action="https://formsubmit.co/ajax/redar.gis86@gmail.com"
+          method="POST"
+          class="hidden space-y-4"
+        >
+          <input type="hidden" name="_subject" value="طلب تسجيل في دورة ArcGIS Pro التدريبية" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="request_type" value="course_training" />
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+            <div>
+              <label id="lbl-c-name" for="c-name" class="block text-xs font-extrabold mb-1.5">
+                الاسم الكامل *
+              </label>
+              <input
+                id="c-name"
+                name="full_name"
+                type="text"
+                required
+                placeholder="مثال: أحمد محمد علي"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+
+            <div>
+              <label id="lbl-c-email" for="c-email" class="block text-xs font-extrabold mb-1.5">
+                البريد الإلكتروني *
+              </label>
+              <input
+                id="c-email"
+                name="email"
+                type="email"
+                required
+                placeholder="name@example.com"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+
+            <div>
+              <label id="lbl-c-phone" for="c-phone" class="block text-xs font-extrabold mb-1.5">
+                رقم الهاتف / واتساب
+              </label>
+              <input
+                id="c-phone"
+                name="phone"
+                type="tel"
+                placeholder="+964 7XX XXX XXXX"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            <div>
+              <label id="lbl-c-category" for="c-category" class="block text-xs font-extrabold mb-1.5">
+                فئة المتقدم *
+              </label>
+              <select
+                id="c-category"
+                name="applicant_category"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              >
+                <option value="student">طالب جامعي</option>
+                <option value="graduate">خريج حديث</option>
+                <option value="postgrad">دراسات عليا / باحث</option>
+                <option value="employee">موظف حكومي / منظمة</option>
+                <option value="private">قطاع خاص / شركة</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="lbl-c-org" for="c-org" class="block text-xs font-extrabold mb-1.5">
+                الجهة / المؤسسة *
+              </label>
+              <select
+                id="c-org"
+                name="organization_type"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              >
+                <option value="individual">تقديم شخصي</option>
+                <option value="government">مؤسسة حكومية / بلدية</option>
+                <option value="academic">جامعة / مركز بحثي</option>
+                <option value="ngo">منظمة / جهة دولية</option>
+                <option value="private">شركة / مكتب هندسي</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="lbl-c-month" for="c-month" class="block text-xs font-extrabold mb-1.5">
+                الشهر المفضل للدورة *
+              </label>
+              <input
+                id="c-month"
+                name="preferred_month"
+                type="month"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+
+            <div>
+              <label id="lbl-c-mode" for="c-mode" class="block text-xs font-extrabold mb-1.5">
+                نمط الحضور *
+              </label>
+              <select
+                id="c-mode"
+                name="attendance_mode"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              >
+                <option value="online">أونلاين (مباشر عن بُعد)</option>
+                <option value="in_person">حضوري (قاعة / موقع العمل)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label id="lbl-c-notes" for="c-notes" class="block text-xs font-extrabold mb-1.5">
+              ملاحظات أو أهداف تدريبية إضافية
+            </label>
+            <textarea
+              id="c-notes"
+              name="notes"
+              rows="3"
+              placeholder="اذكر مستوى خبرتك الحالي في ArcGIS أو أي تفاصيل تود إضافتها..."
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1 no-print">
+            <button
+              id="btn-submit-course"
+              type="submit"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-700 hover:bg-sky-800 text-white shadow-sm transition cursor-pointer text-center"
+            >
+              إرسال طلب الدورة التدريبية
+            </button>
+            <button
+              id="btn-copy-course"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition cursor-pointer text-center"
+            >
+              نسخ ملخص الطلب
+            </button>
+            <a
+              id="btn-mailto-course"
+              href="mailto:redar.gis86@gmail.com"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition text-center"
+            >
+              إرسال عبر البريد مباشرة
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة الرابعة: التدريب التطبيقي المكمل (#curriculum)               -->
+    <!-- ===================================================================== -->
+    <section id="curriculum" data-page="curriculum" class="space-y-5 sm:space-y-6">
+      <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-8 space-y-5 sm:space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 sm:gap-4">
+          <div class="space-y-1.5">
+            <span
+              id="curriculum-badge"
+              class="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800"
+            >
+              نشاط تدريبي مكمل • ArcGIS Pro
+            </span>
+            <h2 id="curriculum-title" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              أساسيات نظم المعلومات الجغرافية باستخدام ArcGIS Pro (20 ساعة / 5 أيام)
+            </h2>
+            <p id="curriculum-subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              اختر اليوم التدريبي لاستعراض الأهداف والمحاور والتطبيق العملي، واستخدم حاسبة التقييم وقائمة التحقق.
+            </p>
+          </div>
+          <button
+            id="curriculum-enroll-btn"
+            type="button"
+            class="w-full md:w-auto self-start md:self-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-700 hover:bg-sky-800 text-white transition cursor-pointer no-print text-center shrink-0"
+          >
+            التقديم على الدورة التدريبية
+          </button>
+        </div>
+
+        <!-- أزرار الأيام الخمسة -->
+        <div id="day-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2 no-print"></div>
+
+        <!-- تفاصيل اليوم المحدد -->
+        <div id="day-detail-card" class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 sm:p-6 space-y-3.5 sm:space-y-4"></div>
+      </div>
+
+      <!-- حاسبة التقييم وقائمة التحقق -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 space-y-4">
+          <h3 id="calc-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+            حاسبة التقييم النهائي للبرنامج
+          </h3>
+          <p id="calc-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            أدخل درجات المتدرب (من 0 إلى 100) في التمارين العملية (40%)، المشروع النهائي (40%)، والحضور والمشاركة (20%).
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label id="lbl-score-practical" for="score-practical" class="block text-xs font-bold mb-1">
+                التمارين العملية (40%)
+              </label>
+              <input
+                id="score-practical"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="100"
+                value="85"
+                class="w-full px-3 py-2 rounded-xl text-sm font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+            <div>
+              <label id="lbl-score-project" for="score-project" class="block text-xs font-bold mb-1">
+                المشروع النهائي (40%)
+              </label>
+              <input
+                id="score-project"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="100"
+                value="90"
+                class="w-full px-3 py-2 rounded-xl text-sm font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+            <div>
+              <label id="lbl-score-attendance" for="score-attendance" class="block text-xs font-bold mb-1">
+                الحضور والمشاركة (20%)
+              </label>
+              <input
+                id="score-attendance"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="100"
+                value="95"
+                class="w-full px-3 py-2 rounded-xl text-sm font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+          </div>
+          <div id="calc-result-box" class="rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 p-4 flex items-center justify-between gap-3">
+            <div>
+              <div id="calc-total-label" class="text-xs font-bold text-sky-800 dark:text-sky-300">النتيجة الموزونة النهائية</div>
+              <div id="calc-status-badge" class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-400 mt-0.5">ناجح بتفوق</div>
+            </div>
+            <div id="calc-total-value" class="text-xl sm:text-3xl font-extrabold text-sky-900 dark:text-white shrink-0">89.5%</div>
+          </div>
+        </div>
+
+        <div class="surface-card card-print rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 space-y-3 sm:space-y-4">
+          <h3 id="checklist-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+            قائمة التحقق للمدرب والمتدرب
+          </h3>
+          <div id="checklist-items" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- زر الرجوع إلى الأعلى عند التمرير لأسفل -->
+  <button
+    id="scroll-to-top-btn"
+    type="button"
+    aria-label="العودة إلى الأعلى"
+    title="العودة إلى الأعلى"
+    class="opacity-0 pointer-events-none fixed bottom-20 md:bottom-6 end-4 sm:end-6 z-40 w-11 h-11 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white shadow-lg border border-sky-400/30 flex items-center justify-center transition-all duration-200 cursor-pointer no-print"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <!-- تذييل الصفحة -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-5 sm:py-6 mt-6 sm:mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-xs text-slate-500 dark:text-slate-400 text-center sm:text-start">
+      <div>DR. REDAR GIS Consultant — منصة استشارية متخصصة في نظم المعلومات الجغرافية والتخطيط المكاني</div>
+      <div>redar.gis86@gmail.com</div>
+    </div>
+  </footer>
+
+  <!-- شريط التنقل السفلي للهواتف -->
+  <nav
+    id="mobile-bottom-nav"
+    aria-label="تنقل الهاتف"
+    class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))] grid grid-cols-4 gap-1"
+  >
+    <button
+      type="button"
+      data-page-link="home"
+      data-mobile-nav="home"
+      class="py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-extrabold text-center truncate cursor-pointer"
+    >
+      الرئيسية
+    </button>
+    <button
+      type="button"
+      data-page-link="profile"
+      data-mobile-nav="profile"
+      class="py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-extrabold text-center truncate cursor-pointer"
+    >
+      الملف التعريفي
+    </button>
+    <button
+      type="button"
+      data-page-link="advisory"
+      data-mobile-nav="advisory"
+      class="py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-extrabold text-center truncate cursor-pointer"
+    >
+      الخدمات الاستشارية
+    </button>
+    <button
+      type="button"
+      data-page-link="curriculum"
+      data-mobile-nav="curriculum"
+      class="py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-extrabold text-center truncate cursor-pointer"
+    >
+      الدورات التدريبية
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const RECIPIENT_EMAIL = 'redar.gis86@gmail.com';
+      const VALID_PAGES = ['home', 'profile', 'advisory', 'curriculum'];
+      const STORAGE_KEY = 'dr_redar_gis_platform_state_v2';
+      const THEME_KEY = 'dr_redar_gis_theme_v1';
+
+      const TRANSLATIONS = {
+        ar: {
+          dir: 'rtl',
+          langAttr: 'ar',
+          brandName: 'DR. REDAR GIS Consultant',
+          brandTagline: 'منصة استشارية متخصصة في GIS • الذكاء المكاني • التخطيط الإقليمي • التدريب التطبيقي',
+          navHome: 'Dr. Redar GIS Consultant',
+          navProfile: 'الملف التعريفي',
+          navAdvisory: 'الخدمات الاستشارية',
+          navCurriculum: 'الدورات التدريبية',
+          scrollTopTitle: 'العودة إلى الأعلى',
+          printBtn: 'طباعة / PDF',
+          themeDark: 'داكن',
+          themeLight: 'نهاري',
+          heroBadge: 'منصة استشارية متخصصة • نظم المعلومات الجغرافية والذكاء المكاني والتخطيط الإقليمي',
+          heroTitle: 'DR. REDAR GIS Consultant',
+          heroSubtitle:
+            'منصة استشارية متخصصة في نظم المعلومات الجغرافية (GIS)، الذكاء المكاني، والتخطيط الإقليمي لدعم الجهات والمشاريع والقرارات المكانية، مع أنشطة تدريبية مكملة.',
+          heroProposalCta: 'طلب عرض فني ومالي',
+          heroSecondaryCta: 'احجز استشارة مكانية',
+          heroPrimaryCta: 'التدريب التطبيقي (مكمل)',
+          coreServicesHeading: 'الخدمات الاستشارية المتخصصة',
+          coreServicesDesc:
+            'خدمات استشارية متخصصة في نظم المعلومات الجغرافية، الذكاء المكاني، والتخطيط الإقليمي.',
+          btnOpenAdvisoryFromHome: 'المستويات والعروض والحجز',
+          coreServices: [
+            {
+              tag: 'GIS & Data Architecture',
+              title: 'نظم المعلومات الجغرافية (GIS)',
+              desc: 'تصميم قواعد البيانات الجغرافية، تدقيق جودة البيانات المكانية، وبناء سير عمل هندسي موثوق.',
+            },
+            {
+              tag: 'Spatial Intelligence',
+              title: 'الذكاء المكاني والتحليل الجغرافي',
+              desc: 'تحليل التوزيعات والنماذج المكانية والبيئية لدعم القرارات التشغيلية والاستراتيجية.',
+            },
+            {
+              tag: 'Regional & Urban Planning',
+              title: 'التخطيط الإقليمي والحضري',
+              desc: 'دراسات استخدامات الأراضي، توزيع الخدمات والبنية التحتية، والتخطيط المكاني المستدام.',
+            },
+          ],
+          projectsHeading: 'المشاريع والأعمال المنفذة',
+          projectsDesc:
+            'نماذج من المخرجات والخرائط والتحليلات المكانية والنتائج التطبيقية عبر المشاريع والجهات.',
+          projects: [
+            {
+              meta: 'خرائط وتحليل إقليمي',
+              title: 'أطالس وخرائط التوزيع المكاني والخدمات',
+              output: 'المخرج: خرائط موضوعية عالية الدقة ولوحات تحليل مكاني.',
+              result: 'النتيجة: وضوح الفجوات المكانية ودعم أولويات التخطيط.',
+            },
+            {
+              meta: 'نماذج وتحليل مكاني',
+              title: 'تقييم الملاءمة المكانية والبيئة',
+              output: 'المخرج: طبقات تحليل متعددة المعايير وتقارير فنية مفصلة.',
+              result: 'النتيجة: تقليل مخاطر اختيار المواقع وتوجيه الاستثمارات.',
+            },
+            {
+              meta: 'حوكمة بيانات مكانية',
+              title: 'تنظيم وهيكلة قواعد البيانات الجغرافية',
+              output: 'المخرج: بنية بيانات معيارية ودليل إجراءات فنية.',
+              result: 'النتيجة: استدامة البيانات وتوحيد المرجعيات بين الفرق.',
+            },
+          ],
+          workMethodologyHeading: 'منهجية العمل الاستشاري',
+          workMethodologyDesc:
+            'مراحل واضحة تبدأ من استقبال المشروع وتحليل المشكلة وصولاً إلى تقديم الحل المكاني والنتائج.',
+          workMethodologySteps: [
+            { step: '01', title: 'استقبال المشروع وتحديد النطاق', desc: 'فهم أهداف الجهة، المخرجات المطلوبة، والبيانات والمراجع المتوفرة.' },
+            { step: '02', title: 'تحليل المشكلة المكانية والبيانات', desc: 'فحص الدقة المكانية والمنطقية وتشخيص التحديات والعلاقات الجغرافية.' },
+            { step: '03', title: 'تقديم الحل والمخرجات التطبيقية', desc: 'تسليم الخرائط والتحليلات والتوصيات العملية القابلة للتنفيذ.' },
+          ],
+          institutionalSolutionsHeading: 'الحلول المؤسسية حسب نوع الجهة',
+          institutionalSolutionsDesc:
+            'حلول مصممة للحكومة والمنظمات والقطاع الخاص وفق طبيعة العمليات والاحتياجات.',
+          institutionalSolutions: [
+            {
+              audience: 'الحكومة والبلديات',
+              title: 'دعم التخطيط الإقليمي والخدمات العامة',
+              desc: 'تحليل توزيع المرافق، استخدامات الأراضي، وتخطيط البنية التحتية والخدمات.',
+            },
+            {
+              audience: 'المنظمات والهيئات',
+              title: 'التحليل المكاني للمشاريع والتدخلات',
+              desc: 'قراءة التوزيع الجغرافي للاحتياجات، الوصولية، وتقييم الأثر المكاني للبرامج.',
+            },
+            {
+              audience: 'القطاع الخاص والشركات',
+              title: 'الذكاء المكاني ودراسة المواقع والأعمال',
+              desc: 'دعم التوسع الجغرافي، تحليل الأسواق والمواقع، ومراجعة المشاريع الهندسية المكانية.',
+            },
+          ],
+          quickPathsTitle: 'مسارات الدخول السريع للمنصة',
+          quickPaths: [
+            {
+              key: 'profile',
+              badge: 'Founder & Principal Geospatial Consultant',
+              title: 'الملف التعريفي لد. ریدار',
+              desc: 'الاطلاع على القيادة الاستشارية، مجالات الخبرة، المؤشرات، وملف البروفايل PDF.',
+              cta: 'فتح الملف التعريفي',
+            },
+            {
+              key: 'advisory',
+              badge: 'عروض واستشارات وحجز',
+              title: 'الخدمات الاستشارية وطلب العروض',
+              desc: 'طلب عرض فني ومالي، حجز استشارة مكانية حسب المستوى، أو التقديم على دورة.',
+              cta: 'فتح الخدمات والعروض',
+            },
+            {
+              key: 'curriculum',
+              badge: 'نشاط تدريبي مكمل',
+              title: 'التدريب التطبيقي (ArcGIS Pro)',
+              desc: 'منهج 20 ساعة / 5 أيام، حاسبة التقييم، وقائمة التحقق كأنشطة تدريبية مكملة.',
+              cta: 'فتح البرنامج التدريبي',
+            },
+          ],
+          roleBadge: 'Founder & Principal Geospatial Consultant',
+          founderName: 'د. ریدار نبیل عبدالرحمن',
+          founderHeadline: 'Founder & Principal Geospatial Consultant — DR. REDAR GIS Consultant',
+          founderBio:
+            'يقود د. ریدار المنصة الاستشارية بصفته Founder & Principal Geospatial Consultant المتخصص في نظم المعلومات الجغرافية (GIS)، الذكاء المكاني، والتخطيط الإقليمي والحضري للجهات الحكومية والمنظمات والقطاع الخاص، مع أنشطة تدريبية مكملة على ArcGIS Pro.',
+          coursePill: 'نشاط تدريبي مكمل • 20 ساعة / 5 أيام',
+          courseScheduleMeta: '5 أيام × 4 ساعات',
+          coursePromoTitle: 'سجل في الدورة التدريبية المكملة',
+          coursePromoDesc:
+            'نشاط تدريبي مكمل في أساسيات نظم المعلومات الجغرافية باستخدام ArcGIS Pro (حضوري أو أونلاين) مع مشروع تطبيقي نهائي وتقييم عملي.',
+          btnJumpBooking: 'طلب عرض / استشارة / دورة',
+          pdfViewLink: 'فتح البروفايل (PDF)',
+          pdfDownloadLink: 'تحميل PDF',
+          kpis: [
+            { value: 'GIS & Planning', label: 'استشارات GIS والذكاء والتخطيط' },
+            { value: '4 Levels', label: 'مستويات الاستشارات المكانية' },
+            { value: 'B2G / NGO / B2B', label: 'حلول للحكومة والمنظمات والقطاع الخاص' },
+            { value: '4 Languages', label: 'العربية والبادينية والسورانية والإنجليزية' },
+          ],
+          expertiseHeading: 'مجالات الخبرة والتخصص الاستشاري',
+          expertiseItems: [
+            { title: 'نظم المعلومات الجغرافية والذكاء المكاني', desc: 'بناء الطبقات والتحليلات المكانية والنماذج الداعمة للقرار.' },
+            { title: 'التخطيط الإقليمي والحضري والمكاني', desc: 'تحليل توزيع الخدمات، استخدامات الأراضي، وتخطيط التنمية المكانية.' },
+            { title: 'الاستشارات المؤسسية والتدريب المكمل', desc: 'مراجعة المشاريع للجهات مع أنشطة تدريبية مكملة على ArcGIS Pro.' },
+          ],
+          methodologyHeading: 'المنهجية التدريبية ونظام التقييم (النشاط المكمل)',
+          methodologyBars: [
+            { label: 'تطبيق عملي ومشروع نهائي', pct: 40 },
+            { label: 'تمارين موجهة داخل ArcGIS Pro', pct: 30 },
+            { label: 'مفاهيم نظرية وإحداثيات', pct: 30 },
+          ],
+          assessmentPills: ['40% تمارين عملية', '40% مشروع نهائي', '20% حضور ومشاركة'],
+          curriculumBadge: 'نشاط تدريبي مكمل • ArcGIS Pro',
+          curriculumTitle: 'أساسيات نظم المعلومات الجغرافية باستخدام ArcGIS Pro (20 ساعة / 5 أيام)',
+          curriculumSubtitle:
+            'برنامج تدريبي مكمل: اختر اليوم التدريبي لاستعراض الأهداف والمحاور والتطبيق العملي، واستخدم حاسبة التقييم وقائمة التحقق.',
+          curriculumEnrollBtn: 'التقديم على الدورة التدريبية',
+          days: [
+            {
+              day: 1,
+              tab: 'اليوم 1',
+              title: 'اليوم الأول (4 ساعات): مفاهيم GIS، نماذج البيانات، وأنظمة الإحداثيات',
+              goal: 'بناء الأساس المفاهيمي للبيانات المتجهة والشبكية والفرق بين GCS وUTM والإسقاط الخرائطي.',
+              topics: ['المصطلحات الجغرافية الأساسية', 'Vector مقابل Raster', 'Datum وEllipsoid وGeographic vs Projected'],
+              practice: 'مقارنة ظواهر مكانية واختيار نظام الإحداثيات المناسب لمنطقة الدراسة.',
+            },
+            {
+              day: 2,
+              tab: 'اليوم 2',
+              title: 'اليوم الثاني (4 ساعات): بيئة ArcGIS Pro والإسناد الجغرافي للصور',
+              goal: 'إدارة المشروع (.aprx و.gdb) وإسناد الصور غير المرجعية بنقاط تحكم ومراجعة الأخطاء المتبقية.',
+              topics: ['إنشاء المشاريع وضبط الوحدات والواجهة', 'Georeferencing ونقاط التحكم (Control Points)', 'تقييم Residuals وحفظ المرئية المرجعية'],
+              practice: 'إسناد صورة مرجعية بدقة والتحقق من جدول نقاط التحكم.',
+            },
+            {
+              day: 3,
+              tab: 'اليوم 3',
+              title: 'اليوم الثالث (4 ساعات): إنشاء وتحرير الطبقات وإدارة الجداول',
+              goal: 'رقمنة النقاط والخطوط والمضلعات مع Snapping وحساب الأطوال والمساحات والنسب المئوية.',
+              topics: ['Create Feature Class وEdit / Snapping', 'إدارة الحقول وأنواع البيانات', 'Calculate Geometry وCalculate Field'],
+              practice: 'رقمنة طبقات متجهة وحساب المساحات والأطوال والنسب.',
+            },
+            {
+              day: 4,
+              tab: 'اليوم 4',
+              title: 'اليوم الرابع (4 ساعات): التصميم الخرائطي وأدوات المعالجة الجغرافية',
+              goal: 'إنتاج خريطة متكاملة في Layout وتنفيذ أدوات Buffer وClip وIntersect وDissolve وProject.',
+              topics: ['Symbology والتسميات وHillshade', 'تصميم Layout وعناصر الخريطة والتصدير', 'Buffer وClip وDissolve وDefine vs Project'],
+              practice: 'تصميم خريطة نهائية قابلة للطباعة وتنفيذ سلسلة معالجة جغرافية.',
+            },
+            {
+              day: 5,
+              tab: 'اليوم 5',
+              title: 'اليوم الخامس (4 ساعات): التحليل المكاني، المرئيات، Geodatabase، والمشروع النهائي',
+              goal: 'تطبيق الاستيفاء والـ DEM والـ NDVI وقواعد البيانات الجغرافية والطوبولوجيا وإنجاز المشروع النهائي.',
+              topics: ['Interpolation وSlope وWatershed وNDVI', 'File Geodatabase وDomains وTopology', 'عرض المشروع التطبيقي النهائي (40%)'],
+              practice: 'إنجاز مشروع تطبيقي متكامل وتصدير خريطته وعرض نتائجه.',
+            },
+          ],
+          dayGoalLabel: 'الهدف من اليوم',
+          dayTopicsLabel: 'أبرز المحاور',
+          dayPracticeLabel: 'التطبيق العملي',
+          calcHeading: 'حاسبة التقييم النهائي للبرنامج',
+          calcDesc: 'أدخل درجات المتدرب (من 0 إلى 100) في التمارين العملية (40%)، المشروع النهائي (40%)، والحضور والمشاركة (20%).',
+          lblScorePractical: 'التمارين العملية (40%)',
+          lblScoreProject: 'المشروع النهائي (40%)',
+          lblScoreAttendance: 'الحضور والمشاركة (20%)',
+          calcTotalLabel: 'النتيجة الموزونة النهائية',
+          gradeDistinction: 'ناجح بتفوق',
+          gradePass: 'ناجح ومؤهل للشهادة',
+          gradeNeedsReview: 'يحتاج إلى استكمال المتطلبات',
+          checklistHeading: 'قائمة التحقق للمدرب والمتدرب',
+          checklistItems: [
+            'تثبيت ArcGIS Pro وتفعيل الترخيص قبل بدء الجلسة الأولى.',
+            'تنظيم مجلدات العمل وربط مسار المشروع دون ملفات مبعثرة.',
+            'ضبط الفاصل العشري (.) قبل العمليات الحسابية والاستيفاء.',
+            'حفظ التعديلات باستمرار أثناء التحرير وتصميم الخرائط.',
+            'توثيق خطوات المشروع النهائي وتصدير الخريطة بصيغة واضحة.',
+          ],
+          advisoryBadge: 'الخدمات الاستشارية والعروض والتقديم',
+          advisoryTitle: 'الخدمات الاستشارية، طلب العروض الفنية والمالية، وحجز الجلسات',
+          advisorySubtitle:
+            'اختر المستوى الاستشاري المناسب، أو قدّم طلب عرض فني ومالي للمشاريع، أو احجز جلسة استشارية، أو سجّل في الدورة التدريبية المكملة.',
+          advisoryLevels: [
+            {
+              value: 'level_1_quick',
+              badge: 'المستوى 1',
+              title: 'جلسة استشارية سريعة',
+              desc: 'توجيه فوري حول منهجية العمل أو اختيار الأدوات أو حل إشكالية محددة.',
+              action: 'احجز هذا المستوى',
+            },
+            {
+              value: 'level_2_technical',
+              badge: 'المستوى 2',
+              title: 'مراجعة فنية لبيانات أو مشروع',
+              desc: 'تدقيق الإحداثيات والطبقات والجداول وسير العمل واقتراح تحسينات عملية.',
+              action: 'احجز هذا المستوى',
+            },
+            {
+              value: 'level_3_study',
+              badge: 'المستوى 3',
+              title: 'دراسة وتحليل مكاني / تخطيطي',
+              desc: 'تحليل مكاني وتخطيطي مخصص لدعم قرارات المشاريع أو المناطق الجغرافية.',
+              action: 'احجز هذا المستوى',
+            },
+            {
+              value: 'level_4_institutional',
+              badge: 'المستوى 4',
+              title: 'استشارة مؤسسية وحلول جهات',
+              desc: 'تصميم حلول مكانية وحوكمة بيانات وبناء قدرات للجهات والمنظمات والشركات.',
+              action: 'احجز هذا المستوى',
+            },
+          ],
+          bookingPortalHeading: 'بوابة العروض والحجز والتقديم المباشر',
+          bookingPortalDesc:
+            'يتم إرسال الطلبات مباشرة إلى البريد المعتمد (redar.gis86@gmail.com) مع إمكانية الإرسال عبر البريد أو نسخ الملخص.',
+          tabProposalForm: 'طلب عرض فني ومالي',
+          tabAdvisoryForm: 'حجز استشارة مكانية',
+          tabCourseForm: 'طلب دورة تدريبية',
+          lblPName: 'الاسم / اسم الجهة الطالبة للعرض *',
+          lblPEmail: 'البريد الإلكتروني الرسمي *',
+          lblPPhone: 'رقم الهاتف / واتساب',
+          lblPSector: 'قطاع الجهة *',
+          lblPService: 'مجال الخدمة الاستشارية *',
+          lblPTimeline: 'الإطار الزمني المستهدف *',
+          lblPDeliverable: 'نوع العرض المطلوب *',
+          lblPScope: 'ملخص المشروع، المخرجات المطلوبة، والبيانات المتاحة *',
+          btnSubmitProposal: 'إرسال طلب العرض الفني والمالي',
+          btnCopyProposal: 'نسخ ملخص العرض',
+          btnMailtoProposal: 'إرسال عبر البريد مباشرة',
+          lblAName: 'الاسم الكامل / اسم الجهة *',
+          lblAEmail: 'البريد الإلكتروني *',
+          lblAPhone: 'رقم الهاتف / واتساب',
+          lblALevel: 'المستوى الاستشاري المطلوب *',
+          lblADate: 'التاريخ المقترح للجلسة *',
+          lblAFormat: 'نمط الجلسة الاستشارية *',
+          lblABrief: 'ملخص التحدي المكاني أو نطاق الاستشارة *',
+          btnSubmitAdvisory: 'إرسال طلب حجز الاستشارة',
+          btnCopyAdvisory: 'نسخ ملخص الاستشارة',
+          btnMailtoAdvisory: 'إرسال عبر البريد مباشرة',
+          lblCName: 'الاسم الكامل *',
+          lblCEmail: 'البريد الإلكتروني *',
+          lblCPhone: 'رقم الهاتف / واتساب',
+          lblCCategory: 'فئة المتقدم *',
+          lblCOrg: 'الجهة / المؤسسة *',
+          lblCMonth: 'الشهر المفضل للدورة *',
+          lblCMode: 'نمط الحضور *',
+          lblCNotes: 'ملاحظات أو أهداف تدريبية إضافية',
+          btnSubmitCourse: 'إرسال طلب الدورة التدريبية',
+          btnCopyCourse: 'نسخ ملخص الطلب',
+          btnMailtoCourse: 'إرسال عبر البريد مباشرة',
+          sendingText: 'جاري إرسال الطلب...',
+          sentSuccess:
+            'تم إرسال طلبك بنجاح إلى redar.gis86@gmail.com. إذا كانت هذه أول مرة ترسل فيها عبر النموذج، يرجى تأكيد رابط التفعيل المرسل إلى البريد أو تفقد مجلد Spam.',
+          sentFallback:
+            'تعذر الإرسال التلقائي المباشر في هذه البيئة؛ تم تجهيز رابط البريد المباشر والنسخ اليدوي لإرسال الطلب فوراً إلى redar.gis86@gmail.com.',
+          copiedSuccess: 'تم نسخ ملخص الطلب إلى الحافظة بنجاح.',
+          requiredFieldsError: 'يرجى تعبئة الحقول الإلزامية المطلوبة قبل الإرسال.',
+        },
+        ku_badini: {
+          dir: 'rtl',
+          langAttr: 'ku',
+          brandName: 'DR. REDAR GIS Consultant',
+          brandTagline: 'پلاتفۆرما راوێژکارییا بسپۆڕ د GIS • زیرەکیا جهی • پلاندانانا هەرێمی • راهێنان',
+          navHome: 'Dr. Redar GIS Consultant',
+          navProfile: 'پرۆفایل',
+          navAdvisory: 'راوێژکاری و پێشکێشکرن',
+          navCurriculum: 'خولێن راهێنانێ',
+          scrollTopTitle: 'زڤرین بۆ سەری',
+          printBtn: 'چاپکرن / PDF',
+          themeDark: 'تاری',
+          themeLight: 'رۆناهی',
+          heroBadge: 'پلاتفۆرما راوێژکارییا بسپۆڕ • GIS و زیرەکیا جهی و پلاندانانا هەرێمی',
+          heroTitle: 'DR. REDAR GIS Consultant',
+          heroSubtitle:
+            'پلاتفەرمەکا راوێژکاری یا بسپۆڕ د سیستەمێن زانیاریێن جوگرافی (GIS)، زیرەکیا جهی، و پلاندانانا هەرێمی دا ژ بۆ پشتەڤانیا لایەن و پرۆژە و بریارێن جهی، ل گەل چالاکیێن راهێنانێ یێن تەمامکەر.',
+          heroProposalCta: 'داخوازیا عەرزێ تەکنیکی و دارایی',
+          heroSecondaryCta: 'راوێژکاریێ حجز بکە',
+          heroPrimaryCta: 'راهێنانا پراکتیکی (تەمامکەر)',
+          coreServicesHeading: 'خزمەتگوزاریێن راوێژکاریێ یێن بسپۆڕ',
+          coreServicesDesc:
+            'خزمەتگوزاریێن راوێژکاری د سیستەمێن زانیاریێن جوگرافی، زیرەکیا جهی، و پلاندانانا هەرێمی دا.',
+          btnOpenAdvisoryFromHome: 'ئاست و عەرز و حجزکرن',
+          coreServices: [
+            {
+              tag: 'GIS & Data Architecture',
+              title: 'سیستەمێن زانیاریێن جوگرافی (GIS)',
+              desc: 'دیزاینکرنا بنکەیێن داتایێن جوگرافی، پشکنینا کوالێتییا داتایان، و رێکخستنا کارکرنا ئەندازیاری.',
+            },
+            {
+              tag: 'Spatial Intelligence',
+              title: 'زیرەکیا جهی و شیکرنا جوگرافی',
+              desc: 'شیکرنا دابەشکرنێ و مۆدێلێن جهی و ژینگەهی ژ بۆ پشتەڤانیا بریارێن ستراتیژی.',
+            },
+            {
+              tag: 'Regional & Urban Planning',
+              title: 'پلاندانانا هەرێمی و باژێری',
+              desc: 'ڤەکۆلینێن بکارئینانا عەردی، دابەشکرنا خزمەتگوزاریان، و پلاندانانا جهی یا بەردەوام.',
+            },
+          ],
+          projectsHeading: 'پرۆژە و کارێن جێبەجێکری',
+          projectsDesc:
+            'نموونەیێن بەرهەم و نەخشە و شیکرنێن جهی و ئەنجامان د پرۆژە و دامەزراوەیان دا.',
+          projects: [
+            {
+              meta: 'نەخشە و شیکرنا هەرێمی',
+              title: 'ئەتلەس و نەخشەیێن دابەشکرنا جهی و خزمەتگوزاریان',
+              output: 'بەرهەم: نەخشەیێن بابەتی یێن هوور و شیکرنا جهی.',
+              result: 'ئەنجام: دیارکرنا کێماسیێن جهی و رێکخستنا پێشینەیێن پلانێ.',
+            },
+            {
+              meta: 'مۆدێل و شیکرنا جهی',
+              title: 'هەلسەنگاندنا گونجاندنا جهی و ژینگەهی',
+              output: 'بەرهەم: چینێن شیکرنێ و راپۆرتێن تەکنیکی یێن تەمام.',
+              result: 'ئەنجام: کێمکرنا مەترسیێن هەلبژارتنا جهی و ئاراستەکرنا وەبەرهێنانێ.',
+            },
+            {
+              meta: 'رێکخستنا داتایێن جهی',
+              title: 'رێکخستنا بنکەیێن داتایێن جوگرافی',
+              output: 'بەرهەم: پێکهاتەیا داتایێن ستاندارد و رێنماییێن کارکرنێ.',
+              result: 'ئەنجام: بەردەوامییا داتایان و ئێکخستنا مەرجەعیەتێ د ناڤبەرا تیمان دا.',
+            },
+          ],
+          workMethodologyHeading: 'میتۆدۆلۆژیا کارێ راوێژکاریێ',
+          workMethodologyDesc:
+            'قۆناغێن دیار ژ وەرگرتنا پرۆژەی و شیکرنا کێشەیێ هەتا پێشکێشکرنا چارەسەریێ و ئەنجامان.',
+          workMethodologySteps: [
+            { step: '01', title: 'وەرگرتنا پرۆژەی و دیارکرنا سنۆری', desc: 'تێگەهشتن ژ ئارمانجێن لایەنی، بەرهەمێن داخوازکری، و داتایێن بەردەست.' },
+            { step: '02', title: 'شیکرنا کێشەیا جهی و داتایان', desc: 'پشکنینا هوورییا جهی و دەستنیشانکرنا ئاستەنگ و پەیوەندیێن جوگرافی.' },
+            { step: '03', title: 'پێشکێشکرنا چارەسەریێ و بەرهەمان', desc: 'رادەستکرنا نەخشە و شیکرن و راسپاردەیێن پراکتیکی ژ بۆ جێبەجێکرنێ.' },
+          ],
+          institutionalSolutionsHeading: 'چارەسەریێن دامەزراوەیی ل گۆرەی جۆرێ لایەنی',
+          institutionalSolutionsDesc:
+            'خزمەتگوزاریێن ئاراستەکری بۆ حکومەتێ، رێکخراوان، و کەرتێ تایبەت.',
+          institutionalSolutions: [
+            {
+              audience: 'حکومەت و باژێرڤانی',
+              title: 'پشتەڤانیا پلاندانانا هەرێمی و خزمەتگوزاریان',
+              desc: 'شیکرنا دابەشکرنا خزمەتگوزاریان، بکارئینانا عەردی، و ژێرخانێ.',
+            },
+            {
+              audience: 'رێکخراو و دەستە',
+              title: 'شیکرنا جهی ژ بۆ پرۆژە و دەستێوەردانان',
+              desc: 'خواندنا دابەشکرنا جوگرافی یا پێدڤیان، گەهشتنێ، و هەلسەنگاندنا کارتێکرنێ.',
+            },
+            {
+              audience: 'کەرتێ تایبەت و کۆمپانی',
+              title: 'زیرەکیا جهی و ڤەکۆلینا جهـ و کاران',
+              desc: 'پشتەڤانیا بەرفرەهبوونا جوگرافی، شیکرنا بازاڕی، و پێداچوونا پرۆژەیان.',
+            },
+          ],
+          quickPathsTitle: 'رێکێن چوونا بلەز بۆ پلاتفۆرمێ',
+          quickPaths: [
+            {
+              key: 'profile',
+              badge: 'Founder & Principal Geospatial Consultant',
+              title: 'پرۆفایلێ د. ریدار',
+              desc: 'بینینا رێڤەبرنا راوێژکاریێ، بوارێن شارەزاییێ، و فایلا پرۆفایلی PDF.',
+              cta: 'ڤەکرنا پرۆفایلی',
+            },
+            {
+              key: 'advisory',
+              badge: 'عەرز و راوێژکاری و حجزکرن',
+              title: 'راوێژکاری و داخوازیا عەرزی',
+              desc: 'داخوازیا عەرزێ تەکنیکی و دارایی، حجزکرنا راوێژکاریێ، یان داخوازیا خولێ.',
+              cta: 'ڤەکرنا راوێژکاریێ',
+            },
+            {
+              key: 'curriculum',
+              badge: 'چالاکییا راهێنانێ یا تەمامکەر',
+              title: 'راهێنانا پراکتیکی (ArcGIS Pro)',
+              desc: 'پڕۆگرامێ 20 دەمژمێر / 5 رۆژ، هژمارتنا پلەیان، و لیستا پشکنینێ.',
+              cta: 'ڤەکرنا پڕۆگرامی',
+            },
+          ],
+          roleBadge: 'Founder & Principal Geospatial Consultant',
+          founderName: 'د. ریدار نبیل عبدالرحمن',
+          founderHeadline: 'Founder & Principal Geospatial Consultant — DR. REDAR GIS Consultant',
+          founderBio:
+            'د. ریدار وەکو Founder & Principal Geospatial Consultant سەرپەرشتییا پلاتفۆرما راوێژکاریێ دکەت د GIS، زیرەکیا جهی، و پلاندانانا هەرێمی دا، ل گەل خولێن راهێنانێ یێن تەمامکەر ل سەر ArcGIS Pro.',
+          coursePill: 'چالاکییا راهێنانێ یا تەمامکەر • 20 دەمژمێر / 5 رۆژ',
+          courseScheduleMeta: '5 رۆژ × 4 دەمژمێر',
+          coursePromoTitle: 'ناڤێ خۆ د خولا تەمامکەر دا تۆمار بکە',
+          coursePromoDesc:
+            'چالاکییا راهێنانێ یا تەمامکەر د بنەمایێن GIS دا ب ArcGIS Pro (ئامادەبوون یان ئۆنلاین) ل گەل پرۆژەیێ دوماهیێ.',
+          btnJumpBooking: 'عەرز / راوێژکاری / خول',
+          pdfViewLink: 'ڤەکرنا پرۆفایلی (PDF)',
+          pdfDownloadLink: 'داگرتنا PDF',
+          kpis: [
+            { value: 'GIS & Planning', label: 'راوێژکارییا GIS و زیرەکی و پلان' },
+            { value: '4 Levels', label: 'ئاستێن راوێژکارییا جهی' },
+            { value: 'B2G / NGO / B2B', label: 'چارەسەری بۆ حکومەت و رێکخراو و کەرتێ تایبەت' },
+            { value: '4 Languages', label: 'عەرەبی، بادینی، سۆرانی، ئینگلیزی' },
+          ],
+          expertiseHeading: 'بوارێن شارەزایی و پسپۆڕیێ',
+          expertiseItems: [
+            { title: 'سیستەمێن زانیاریێن جوگرافی و زیرەکیا جهی', desc: 'چێکرنا چینان، شیکرنێن جهی، و مۆدێلێن پشتەڤانیا بریاران.' },
+            { title: 'پلاندانانا هەرێمی و باژێری و جهی', desc: 'شیکرنا دابەشکرنا خزمەتگوزاریان، بکارئینانا عەردی، و پلانەدانانا گەشەپێدانێ.' },
+            { title: 'راوێژکارییا دامەزراوەیی و راهێنانا تەمامکەر', desc: 'پێداچوونا پرۆژەیان ل گەل راهێنانا پراکتیکی ل سەر ArcGIS Pro.' },
+          ],
+          methodologyHeading: 'میتۆدۆلۆژیا راهێنانێ و هەلسەنگاندنێ (تەمامکەر)',
+          methodologyBars: [
+            { label: 'پراکتیک و پرۆژەیێ دوماهیێ', pct: 40 },
+            { label: 'راهێنانێن ئاراستەکری د ArcGIS Pro دا', pct: 30 },
+            { label: 'چەمکێن تیۆری و پۆرگەه', pct: 30 },
+          ],
+          assessmentPills: ['40% راهێنانێن پراکتیکی', '40% پرۆژەیێ دوماهیێ', '20% ئامادەبوون و پشکداری'],
+          curriculumBadge: 'چالاکییا راهێنانێ یا تەمامکەر • ArcGIS Pro',
+          curriculumTitle: 'بنەمایێن سیستەمێن زانیاریێن جوگرافی ب بکارئینانا ArcGIS Pro (20 دەمژمێر / 5 رۆژ)',
+          curriculumSubtitle:
+            'پڕۆگرامێ راهێنانێ یێ تەمامکەر: رۆژا راهێنانێ هەلبژێرە ژ بۆ دیتنا ئارمانج و تەوەر و پراکتیکێ.',
+          curriculumEnrollBtn: 'پێشکێشکرن بۆ خولا راهێنانێ',
+          days: [
+            {
+              day: 1,
+              tab: 'رۆژا 1',
+              title: 'رۆژا ئێکێ (4 دەمژمێر): چەمکێن GIS، مۆدێلێن داتایان، و سیستەمێن پۆرگەهان',
+              goal: 'ئاڤاکرنا بنەمایێ تێگەهشتنا داتایێن Vector و Raster و جوداهییا GCS و UTM.',
+              topics: ['زاراڤێن بنەرەتی یێن جوگرافی', 'Vector ل بەرامبەر Raster', 'Datum و Ellipsoid و Geographic vs Projected'],
+              practice: 'بەراوردکرنا دیاردێن جهی و هەلبژارتنا سیستەما پۆرگەهان.',
+            },
+            {
+              day: 2,
+              tab: 'رۆژا 2',
+              title: 'رۆژا دووێ (4 دەمژمێر): ژینگەها ArcGIS Pro و Georeferencing',
+              goal: 'رێڤەبرنا پرۆژەی (.aprx و .gdb) و پۆرگەهدانا وێنەیان ب خالێن کۆنترۆلێ.',
+              topics: ['چێکرنا پرۆژەی و رێکخستنا یەکەیان', 'Georeferencing و Control Points', 'پشکنینا Residuals و پاشەکەفتکرن'],
+              practice: 'پۆرگەهدانا وێنەیەکی ب دروستی و پشکنینا خشتەیا خالان.',
+            },
+            {
+              day: 3,
+              tab: 'رۆژا 3',
+              title: 'رۆژا سیێ (4 دەمژمێر): چێکرن و دەستکاریکرنا چینان و خشتەکان',
+              goal: 'دیژیتایزکرنا خال و هێل و پۆلیگۆنان ل گەل Snapping و هژمارتنا رووبەر و درێژیان.',
+              topics: ['Create Feature Class و Edit / Snapping', 'رێڤەبرنا خانەیان و جۆرێن داتایان', 'Calculate Geometry و Calculate Field'],
+              practice: 'دیژیتایزکرنا چینان و هژمارتنا رووبەر و درێژی و رێژەیان.',
+            },
+            {
+              day: 4,
+              tab: 'رۆژا 4',
+              title: 'رۆژا چارێ (4 دەمژمێر): دیزاینا نەخشەی و ئامرازێن Geoprocessing',
+              goal: 'چێکرنا نەخشەیەکێ تەمام د Layout دا و بکارئینانا Buffer و Clip و Dissolve و Project.',
+              topics: ['Symbology و Labels و Hillshade', 'دیزاینا Layout و پێکهاتەیێن نەخشەی', 'Buffer و Clip و Dissolve و Define vs Project'],
+              practice: 'دیزاینکرنا نەخشەیەکێ چاپکرنێ و بکارئینانا ئامرازێن شیکرنێ.',
+            },
+            {
+              day: 5,
+              tab: 'رۆژا 5',
+              title: 'رۆژا پێنجێ (4 دەمژمێر): شیکرنا جهی، وێنەیێن ئاسمانی، Geodatabase، و پرۆژەیێ دوماهیێ',
+              goal: 'بکارئینانا Interpolation و DEM و NDVI و Geodatabase و Topology و پرۆژەیێ دوماهیێ.',
+              topics: ['Interpolation و Slope و Watershed و NDVI', 'File Geodatabase و Domains و Topology', 'پێشکێشکرنا پرۆژەیێ دوماهیێ (40%)'],
+              practice: 'تەمامکرنا پرۆژەیێ پراکتیکی و دەرئینانا نەخشەی.',
+            },
+          ],
+          dayGoalLabel: 'ئارمانجا رۆژێ',
+          dayTopicsLabel: 'تەوەرێن سەرەکی',
+          dayPracticeLabel: 'پراکتیکا رۆژێ',
+          calcHeading: 'هژمارکەرا هەلسەنگاندنا دوماهیێ',
+          calcDesc: 'پلەیێن پشکداری (ژ 0 هەتا 100) د راهێنانێن پراکتیکی (40%)، پرۆژەیێ دوماهیێ (40%)، و ئامادەبوونێ (20%) بنڤیسە.',
+          lblScorePractical: 'راهێنانێن پراکتیکی (40%)',
+          lblScoreProject: 'پرۆژەیێ دوماهیێ (40%)',
+          lblScoreAttendance: 'ئامادەبوون و پشکداری (20%)',
+          calcTotalLabel: 'ئەنجامێ دوماهیێ یێ هژمارتی',
+          gradeDistinction: 'دەرچوویی ب نمرەیا بلند',
+          gradePass: 'دەرچوویی و هەژی باوەرنامەیێ',
+          gradeNeedsReview: 'پێدڤی ب تەمامکرنا مەرجان هەیە',
+          checklistHeading: 'لیستا پشکنینێ ژ بۆ راهێنەر و پشکداری',
+          checklistItems: [
+            'دامەزراندنا ArcGIS Pro و کاراکرنا لێسەنسێ بەریا دەستپێکرنێ.',
+            'رێکخستنا فۆڵدەرێن کاری و گرێدانا پرۆژەی.',
+            'پشتراستبوون ژ خالا دەهی (.) بەریا هژمارتنێ.',
+            'پاشەکەفتکرنا گۆڕانکارییان ب بەردەوامی.',
+            'بەرهەڤکرنا پرۆژەیێ دوماهیێ و نەخشەیێ دوماهیێ.',
+          ],
+          advisoryBadge: 'خزمەتگوزاریێن راوێژکاریێ و عەرز و تۆمارکرن',
+          advisoryTitle: 'خزمەتگوزاریێن راوێژکاریێ، داخوازیا عەرزێ تەکنیکی و دارایی، و حجزکرن',
+          advisorySubtitle:
+            'ئاستێ راوێژکاریێ هەلبژێرە، یان عەرزێ تەکنیکی و دارایی داخوا بکە، یان راوێژکاریێ حجز بکە، یان ناڤێ خۆ د خولێ دا تۆمار بکە.',
+          advisoryLevels: [
+            {
+              value: 'level_1_quick',
+              badge: 'ئاستێ 1',
+              title: 'روینشتنا راوێژکاریێ یا بلەز',
+              desc: 'ئاراستەکرنا بلەز ل سەر میتۆدۆلۆژیا یان ئامرازێن GIS.',
+              action: 'ڤی ئاستی حجز بکە',
+            },
+            {
+              value: 'level_2_technical',
+              badge: 'ئاستێ 2',
+              title: 'پێداچوونا تەکنیکی یا داتا یان پرۆژەی',
+              desc: 'پشکنینا پۆرگەهان، چینان، خشتەیان، و باشترکرنا کارکرنێ.',
+              action: 'ڤی ئاستی حجز بکە',
+            },
+            {
+              value: 'level_3_study',
+              badge: 'ئاستێ 3',
+              title: 'ڤەکۆلین و شیکرنا جهی / پلانێ',
+              desc: 'شیکرنا جهی و پلاندانانێ ژ بۆ پشتەڤانیا پرۆژان.',
+              action: 'ڤی ئاستی حجز بکە',
+            },
+            {
+              value: 'level_4_institutional',
+              badge: 'ئاستێ 4',
+              title: 'راوێژکارییا دامەزراوەیی و چارەسەری',
+              desc: 'دیزاینکرنا چارەسەریێن جهی و رێکخستنا داتایان ژ بۆ لایەنان.',
+              action: 'ڤی ئاستی حجز بکە',
+            },
+          ],
+          bookingPortalHeading: 'دەرگەهێ عەرز و حجزکرن و پێشکەشکرنا راستەوخۆ',
+          bookingPortalDesc:
+            'داخوازی راستەوخۆ بۆ ئیمەیلێ (redar.gis86@gmail.com) دهێنە هنارتن ل گەل ئیمکانییا هنارتنا ئیمەیلی یان کۆپیکرنا کورتیێ.',
+          tabProposalForm: 'عەرزێ تەکنیکی و دارایی',
+          tabAdvisoryForm: 'حجزکرنا راوێژکاریێ',
+          tabCourseForm: 'داخوازیا خولا راهێنانێ',
+          lblPName: 'ناڤێ لایەنێ داخوازیێ دکەت *',
+          lblPEmail: 'ئیمەیلێ فەرمی *',
+          lblPPhone: 'ژمارا تەلەفۆنێ / واتساب',
+          lblPSector: 'کەرتێ لایەنی *',
+          lblPService: 'بوارێ خزمەتگوزارییا راوێژکاریێ *',
+          lblPTimeline: 'دەمێ پێشنیارکری *',
+          lblPDeliverable: 'جۆرێ عەرزێ داخوازکری *',
+          lblPScope: 'کورتیا پرۆژەی، بەرهەمێن داخوازکری، و داتایێن بەردەست *',
+          btnSubmitProposal: 'هنارتنا داخوازیا عەرزێ تەکنیکی و دارایی',
+          btnCopyProposal: 'کۆپیکرنا کورتیا عەرزی',
+          btnMailtoProposal: 'هنارتن ب رێکا ئیمەیلی',
+          lblAName: 'ناڤێ تەمام / ناڤێ لایەنی *',
+          lblAEmail: 'ئیمەیل *',
+          lblAPhone: 'ژمارا تەلەفۆنێ / واتساب',
+          lblALevel: 'ئاستێ راوێژکاریێ یێ خواستی *',
+          lblADate: 'رۆژا پێشنیارکری ژ بۆ روینشتنێ *',
+          lblAFormat: 'شێوازێ روینشتنا راوێژکاریێ *',
+          lblABrief: 'کورتیا کێشەیا جهی یان بوارێ راوێژکاریێ *',
+          btnSubmitAdvisory: 'هنارتنا داخوازیا حجزکرنا راوێژکاریێ',
+          btnCopyAdvisory: 'کۆپیکرنا کورتیا راوێژکاریێ',
+          btnMailtoAdvisory: 'هنارتن ب رێکا ئیمەیلی',
+          lblCName: 'ناڤێ تەمام *',
+          lblCEmail: 'ئیمەیل *',
+          lblCPhone: 'ژمارا تەلەفۆنێ / واتساب',
+          lblCCategory: 'پۆلا پێشکێشکەری *',
+          lblCOrg: 'لایەن / دامەزراوە *',
+          lblCMonth: 'هەیڤا خواستی ژ بۆ خولێ *',
+          lblCMode: 'شێوازێ ئامادەبوونێ *',
+          lblCNotes: 'تێبینی یان ئارمانجێن راهێنانێ',
+          btnSubmitCourse: 'هنارتنا داخوازیا خولێ',
+          btnCopyCourse: 'کۆپیکرنا کورتیا داخوازێ',
+          btnMailtoCourse: 'هنارتن ب رێکا ئیمەیلی',
+          sendingText: 'داخوازی دهێتە هنارتن...',
+          sentSuccess:
+            'داخوازییا تە ب سەرکەفتوویی بۆ redar.gis86@gmail.com هاتە هنارتن. ئەگەر جارا ئێکێ بیت، هیڤیە لینکێ چالاککرنێ د ئیمەیل یان Spam دا پشتراست بکەی.',
+          sentFallback:
+            'هنارتنا ئۆتۆماتیکی د ڤێ ژینگەهێ دا چێنەبوو؛ دشێی ب رێکا ئیمەیلێ راستەوخۆ یان کۆپیکرنێ بهنێری بۆ redar.gis86@gmail.com.',
+          copiedSuccess: 'کورتیا داخوازێ هاتە کۆپیکرن.',
+          requiredFieldsError: 'هیڤیە خانەیێن پێدڤی تژی بکە بەریا هنارتنێ.',
+        },
+        ku_sorani: {
+          dir: 'rtl',
+          langAttr: 'ku',
+          brandName: 'DR. REDAR GIS Consultant',
+          brandTagline: 'پلاتفۆرمی ڕاوێژکاری پسپۆڕ لە GIS • زیرەکی شوێنی • پلاندانانی هەرێمی • ڕاهێنان',
+          navHome: 'Dr. Redar GIS Consultant',
+          navProfile: 'پرۆفایل',
+          navAdvisory: 'ڕاوێژکاری و پێشکەشکردن',
+          navCurriculum: 'خولەکانی ڕاهێنان',
+          scrollTopTitle: 'گەڕانەوە بۆ سەرەوە',
+          printBtn: 'چاپکردن / PDF',
+          themeDark: 'تاریک',
+          themeLight: 'ڕۆشنایی',
+          heroBadge: 'پلاتفۆرمی ڕاوێژکاری پسپۆڕ • GIS و زیرەکی شوێنی و پلاندانانی هەرێمی',
+          heroTitle: 'DR. REDAR GIS Consultant',
+          heroSubtitle:
+            'پلاتفۆرمێکی ڕاوێژکاری پسپۆڕ لە سیستەمی زانیاری جوگرافی (GIS)، زیرەکی شوێنی، و پلاندانانی هەرێمی بۆ پشتیوانی لایەن و پڕۆژە و بڕیارە شوێنییەکان، لەگەڵ چالاکی ڕاهێنانی تەواوکەر.',
+          heroProposalCta: 'داواکاری ئۆفەری تەکنیکی و دارایی',
+          heroSecondaryCta: 'ڕاوێژکاری حجز بکە',
+          heroPrimaryCta: 'ڕاهێنانی کرداری (تەواوکەر)',
+          coreServicesHeading: 'خزمەتگوزاری ڕاوێژکاری پسپۆڕ',
+          coreServicesDesc:
+            'خزمەتگوزاری ڕاوێژکاری لە سیستەمی زانیاری جوگرافی، زیرەکی شوێنی، و پلاندانانی هەرێمی.',
+          btnOpenAdvisoryFromHome: 'ئاست و ئۆفەر و حجزکردن',
+          coreServices: [
+            {
+              tag: 'GIS & Data Architecture',
+              title: 'سیستەمی زانیاری جوگرافی (GIS)',
+              desc: 'دیزاینی بنکەی داتای جوگرافی، پشکنینی کوالێتی داتا، و ڕێکخستنی کاری ئەندازیاری.',
+            },
+            {
+              tag: 'Spatial Intelligence',
+              title: 'زیرەکی شوێنی و شیکاری جوگرافی',
+              desc: 'شیکاری دابەشبوون و مۆدێلە شوێنی و ژینگەییەکان بۆ پشتیوانی بڕیارە ستراتیژییەکان.',
+            },
+            {
+              tag: 'Regional & Urban Planning',
+              title: 'پلاندانانی هەرێمی و شارستانی',
+              desc: 'توێژینەوەکانی بەکارهێنانی زەوی، دابەشکردنی خزمەتگوزارییەکان، و پلاندانانی شوێنی بەردەوام.',
+            },
+          ],
+          projectsHeading: 'پڕۆژە و کارە جێبەجێکراوەکان',
+          projectsDesc:
+            'نموونەی بەرهەم و نەخشە و شیکارییە شوێنییەکان و ئەنجامەکان لە پڕۆژە و دامەزراوەکاندا.',
+          projects: [
+            {
+              meta: 'نەخشە و شیکاری هەرێمی',
+              title: 'ئەتڵەس و نەخشەی دابەشبوونی شوێنی و خزمەتگوزارییەکان',
+              output: 'بەرهەم: نەخشەی بابەتی ورد و شیکاری شوێنی.',
+              result: 'ئەنجام: دەستنیشانکردنی کەلێنە شوێنییەکان و ڕێکخستنی ئەولەوییەتەکانی پلان.',
+            },
+            {
+              meta: 'مۆدێل و شیکاری شوێنی',
+              title: 'هەڵسەنگاندنی گونجاوی شوێنی و ژینگەیی',
+              output: 'بەرهەم: چینەکانی شیکاری و ڕاپۆرتی تەکنیکی گشتگیر.',
+              result: 'ئەنجام: کەمکردنەوەی مەترسی هەڵبژاردنی شوێن و ئاراستەکردنی وەبەرهێنان.',
+            },
+            {
+              meta: 'حوکومڕانی داتای شوێنی',
+              title: 'ڕێکخستنی بنکەی داتای جوگرافی',
+              output: 'بەرهەم: پێکهاتەی داتای ستاندارد و ڕێنمایی کارکردن.',
+              result: 'ئەنجام: بەردەوامی داتا و یەکخستنی مەرجەعیەت لە نێوان تیمەکاندا.',
+            },
+          ],
+          workMethodologyHeading: 'میتۆدۆلۆژیای کاری ڕاوێژکاری',
+          workMethodologyDesc:
+            'قۆناغە ڕوونەکان لە وەرگرتنی پڕۆژە و شیکاری کێشە تا پێشکەشکردنی چارەسەر و ئەنجامەکان.',
+          workMethodologySteps: [
+            { step: '01', title: 'وەرگرتنی پڕۆژە و دیاریکردنی سنوور', desc: 'تێگەیشتن لە ئامانجەکانی لایەن، بەرهەمە داواکراوەکان، و داتا بەردەستەکان.' },
+            { step: '02', title: 'شیکاری کێشەی شوێنی و داتا', desc: 'پشکنینی وردی شوێنی و دەستنیشانکردنی ئاستەنگ و پەیوەندییە جوگرافییەکان.' },
+            { step: '03', title: 'پێشکەشکردنی چارەسەر و بەرهەمەکان', desc: 'ڕادەستکردنی نەخشە و شیکاری و ڕاسپاردەی کرداری بۆ جێبەجێکردن.' },
+          ],
+          institutionalSolutionsHeading: 'چارەسەری دامەزراوەیی بەپێی جۆری لایەن',
+          institutionalSolutionsDesc:
+            'خزمەتگوزاری ئاراستەکراو بۆ حکومەت، ڕێکخراوەکان، و کەرتی تایبەت.',
+          institutionalSolutions: [
+            {
+              audience: 'حکومەت و شارەوانی',
+              title: 'پشتیوانی پلاندانانی هەرێمی و خزمەتگوزارییەکان',
+              desc: 'شیکاری دابەشبوونی خزمەتگوزارییەکان، بەکارهێنانی زەوی، و ژێرخان.',
+            },
+            {
+              audience: 'ڕێکخراو و دەستەکان',
+              title: 'شیکاری شوێنی بۆ پڕۆژە و دەستێوەردانەکان',
+              desc: 'خوێندنەوەی دابەشبوونی جوگرافی پێداویستییەکان، گەیشتن، و هەڵسەنگاندنی کاریگەری.',
+            },
+            {
+              audience: 'کەرتی تایبەت و کۆمپانیاکان',
+              title: 'زیرەکی شوێنی و توێژینەوەی شوێن و کار',
+              desc: 'پشتیوانی فراوانبوونی جوگرافی، شیکاری بازاڕ، و پێداچوونەوەی پڕۆژەکان.',
+            },
+          ],
+          quickPathsTitle: 'ڕێگاکانی چوونەناوەوەی خێرا بۆ پلاتفۆرم',
+          quickPaths: [
+            {
+              key: 'profile',
+              badge: 'Founder & Principal Geospatial Consultant',
+              title: 'پرۆفایلی د. ڕیدار',
+              desc: 'بینینی بەڕێوەبردنی ڕاوێژکاری، بوارەکانی شارەزایی، و فایلی پرۆفایل PDF.',
+              cta: 'کردنەوەی پرۆفایل',
+            },
+            {
+              key: 'advisory',
+              badge: 'ئۆفەر و ڕاوێژکاری و حجزکردن',
+              title: 'ڕاوێژکاری و داواکاری ئۆفەر',
+              desc: 'داواکاری ئۆفەری تەکنیکی و دارایی، حجزکردنی ڕاوێژکاری، یان داواکاری خول.',
+              cta: 'کردنەوەی ڕاوێژکاری',
+            },
+            {
+              key: 'curriculum',
+              badge: 'چالاکی ڕاهێنانی تەواوکەر',
+              title: 'ڕاهێنانی کرداری (ArcGIS Pro)',
+              desc: 'پڕۆگرامی 20 کاتژمێر / 5 ڕۆژ، هەژماردنی نمرە، و لیستی پشکنین.',
+              cta: 'کردنەوەی پڕۆگرام',
+            },
+          ],
+          roleBadge: 'Founder & Principal Geospatial Consultant',
+          founderName: 'د. ڕیدار نەبیل عەبدولڕەحمان',
+          founderHeadline: 'Founder & Principal Geospatial Consultant — DR. REDAR GIS Consultant',
+          founderBio:
+            'د. ڕیدار وەک Founder & Principal Geospatial Consultant سەرپەرشتی پلاتفۆرمی ڕاوێژکاری دەکات لە GIS، زیرەکی شوێنی، و پلاندانانی هەرێمی، لەگەڵ خولی ڕاهێنانی تەواوکەر لەسەر ArcGIS Pro.',
+          coursePill: 'چالاکی ڕاهێنانی تەواوکەر • 20 کاتژمێر / 5 ڕۆژ',
+          courseScheduleMeta: '5 ڕۆژ × 4 کاتژمێر',
+          coursePromoTitle: 'خۆت لە خولی تەواوکەردا تۆمار بکە',
+          coursePromoDesc:
+            'چالاکی ڕاهێنانی تەواوکەر لە بنەماکانی GIS بە ArcGIS Pro (ئامادەبوون یان ئۆنلاین) لەگەڵ پڕۆژەی کۆتایی.',
+          btnJumpBooking: 'ئۆفەر / ڕاوێژکاری / خول',
+          pdfViewLink: 'کردنەوەی پرۆفایل (PDF)',
+          pdfDownloadLink: 'داگرتنی PDF',
+          kpis: [
+            { value: 'GIS & Planning', label: 'ڕاوێژکاری GIS و زیرەکی و پلان' },
+            { value: '4 Levels', label: 'ئاستەکانی ڕاوێژکاری شوێنی' },
+            { value: 'B2G / NGO / B2B', label: 'چارەسەری بۆ حکومەت و ڕێکخراو و کەرتی تایبەت' },
+            { value: '4 Languages', label: 'عەرەبی، بادینی، سۆرانی، ئینگلیزی' },
+          ],
+          expertiseHeading: 'بوارەکانی شارەزایی و پسپۆڕی',
+          expertiseItems: [
+            { title: 'سیستەمی زانیاری جوگرافی و زیرەکی شوێنی', desc: 'دروستکردنی چینەکان، شیکارییە شوێنییەکان، و مۆدێلەکانی پشتیوانی بڕیار.' },
+            { title: 'پلاندانانی هەرێمی و شارستانی و شوێنی', desc: 'شیکاری دابەشبوونی خزمەتگوزارییەکان، بەکارهێنانی زەوی، و پلاندانانی گەشەپێدان.' },
+            { title: 'ڕاوێژکاری دامەزراوەیی و ڕاهێنانی تەواوکەر', desc: 'پێداچوونەوەی پڕۆژەکان لەگەڵ ڕاهێنانی کرداری لەسەر ArcGIS Pro.' },
+          ],
+          methodologyHeading: 'میتۆدۆلۆژیای ڕاهێنان و هەڵسەنگاندن (تەواوکەر)',
+          methodologyBars: [
+            { label: 'جێبەجێکردنی کرداری و پڕۆژەی کۆتایی', pct: 40 },
+            { label: 'ڕاهێنانی ڕێنمایی کراو لە ArcGIS Pro', pct: 30 },
+            { label: 'چەمکە تیۆرییەکان و پۆرگەکان', pct: 30 },
+          ],
+          assessmentPills: ['40% ڕاهێنانی کرداری', '40% پڕۆژەی کۆتایی', '20% ئامادەبوون و بەشداری'],
+          curriculumBadge: 'چالاکی ڕاهێنانی تەواوکەر • ArcGIS Pro',
+          curriculumTitle: 'بنەمایێن سیستەمی زانیاری جوگرافی بە بەکارهێنانی ArcGIS Pro (20 کاتژمێر / 5 ڕۆژ)',
+          curriculumSubtitle:
+            'پڕۆگرامی ڕاهێنانی تەواوکەر: ڕۆژی ڕاهێنان هەڵبژێرە بۆ بینینی ئامانج و تەوەر و کردار.',
+          curriculumEnrollBtn: 'پێشکەشکردن بۆ خولی ڕاهێنان',
+          days: [
+            {
+              day: 1,
+              tab: 'ڕۆژی 1',
+              title: 'ڕۆژی یەکەم (4 کاتژمێر): چەمکەکانی GIS، مۆدێلی داتا، و سیستەمەکانی پۆرگە',
+              goal: 'بنیاتنانی تێگەیشتن لە داتای Vector و Raster و جیاوازی نێوان GCS و UTM.',
+              topics: ['زاراوە بنەڕەتییە جوگرافییەکان', 'Vector بەرامبەر Raster', 'Datum و Ellipsoid و Geographic vs Projected'],
+              practice: 'بەراوردکردنی دیاردە شوێنییەکان و دیاریکردنی سیستەمی پۆرگە.',
+            },
+            {
+              day: 2,
+              tab: 'ڕۆژی 2',
+              title: 'ڕۆژی دووەم (4 کاتژمێر): ژینگەی ArcGIS Pro و Georeferencing',
+              goal: 'بەڕێوەبردنی پڕۆژە (.aprx و .gdb) و پۆرگەدانی وێنەکان بە خاڵی کۆنتڕۆڵ.',
+              topics: ['دروستکردنی پڕۆژە و ڕێکخستنی یەکەکان', 'Georeferencing و Control Points', 'پشکنینی Residuals و پاشەکەفتکردن'],
+              practice: 'پۆرگەدانی وێنەیەک بە وردی و پشکنینی خشتەی خاڵەکان.',
+            },
+            {
+              day: 3,
+              tab: 'ڕۆژی 3',
+              title: 'ڕۆژی سێیەم (4 کاتژمێر): دروستکردن و دەستکاریکردنی چینەکان و خشتەکان',
+              goal: 'دیجیتایزکردنی خاڵ و هێڵ و پۆلیگۆن لەگەڵ Snapping و هەژماردنی ڕووبەر و درێژی.',
+              topics: ['Create Feature Class و Edit / Snapping', 'بەڕێوەبردنی خانەکان و جۆرەکانی داتا', 'Calculate Geometry و Calculate Field'],
+              practice: 'دیجیتایزکردنی چینەکان و هەژماردنی ڕووبەر و درێژی و ڕێژەکان.',
+            },
+            {
+              day: 4,
+              tab: 'ڕۆژی 4',
+              title: 'ڕۆژی چوارەم (4 کاتژمێر): دیزاینی نەخشە و ئامرازەکانی Geoprocessing',
+              goal: 'دروستکردنی نەخشەی تەواو لە Layout و جێبەجێکردنی Buffer و Clip و Dissolve و Project.',
+              topics: ['Symbology و Labels و Hillshade', 'دیزاینی Layout و پێکهاتەکانی نەخشە', 'Buffer و Clip و Dissolve و Define vs Project'],
+              practice: 'دیزاینکردنی نەخشەی چاپکردن و جێبەجێکردنی شیکاری.',
+            },
+            {
+              day: 5,
+              tab: 'ڕۆژی 5',
+              title: 'ڕۆژی پێنجەم (4 کاتژمێر): شیکاری شوێنی، وێنەی ئاسمانی، Geodatabase، و پڕۆژەی کۆتایی',
+              goal: 'بەکارهێنانی Interpolation و DEM و NDVI و Geodatabase و Topology و پڕۆژەی کۆتایی.',
+              topics: ['Interpolation و Slope و Watershed و NDVI', 'File Geodatabase و Domains و Topology', 'نمایشکردنی پڕۆژەی کۆتایی (40%)'],
+              practice: 'تەواوکردنی پڕۆژەی کرداری و دەرکردنی نەخشە.',
+            },
+          ],
+          dayGoalLabel: 'ئامانجی ڕۆژ',
+          dayTopicsLabel: 'تەوەرە سەرەکییەکان',
+          dayPracticeLabel: 'کاری کرداری ڕۆژ',
+          calcHeading: 'هەژمارکەری هەڵسەنگاندنی کۆتایی',
+          calcDesc: 'نمرەکانی بەشداربوو (لە 0 تا 100) لە ڕاهێنانی کرداری (40%)، پڕۆژەی کۆتایی (40%)، و ئامادەبوون (20%) بنووسە.',
+          lblScorePractical: 'ڕاهێنانی کرداری (40%)',
+          lblScoreProject: 'پڕۆژەی کۆتایی (40%)',
+          lblScoreAttendance: 'ئامادەبوون و بەشداری (20%)',
+          calcTotalLabel: 'ئەنجامی کۆتایی هەژمارکراو',
+          gradeDistinction: 'دەرچوو بە پلەی نایاب',
+          gradePass: 'دەرچوو و شیاوی بڕوانامە',
+          gradeNeedsReview: 'پێویستی بە تەواوکردنی مەرجەکان هەیە',
+          checklistHeading: 'لیستی پشکنین بۆ ڕاهێنەر و بەشداربوو',
+          checklistItems: [
+            'دامەزراندنی ArcGIS Pro و چالاککردنی مۆڵەت پێش دەستپێکردن.',
+            'ڕێکخستنی فۆڵدەرەکانی کار و بەستنەوەی پڕۆژە.',
+            'دڵنیابوون لە خاڵی دەیی (.) پێش هەژمارکردن.',
+            'پاشەکەفتکردنی گۆڕانکارییەکان بە بەردەوامی.',
+            'ئامادەکردنی پڕۆژەی کۆتایی و نەخشەی کۆتایی.',
+          ],
+          advisoryBadge: 'خزمەتگوزاری ڕاوێژکاری و ئۆفەر و تۆمارکردن',
+          advisoryTitle: 'خزمەتگوزاری ڕاوێژکاری، داواکاری ئۆفەری تەکنیکی و دارایی، و حجزکردن',
+          advisorySubtitle:
+            'ئاستی ڕاوێژکاری هەڵبژێرە، یان داوای ئۆفەری تەکنیکی و دارایی بکە، یان ڕاوێژکاری حجز بکە، یان خۆت لە خولەکەدا تۆمار بکە.',
+          advisoryLevels: [
+            {
+              value: 'level_1_quick',
+              badge: 'ئاستی 1',
+              title: 'دانیشتنی ڕاوێژکاری خێرا',
+              desc: 'ڕێنمایی خێرا لەسەر میتۆدۆلۆژیا یان ئامرازەکانی GIS.',
+              action: 'ئەم ئاستە حجز بکە',
+            },
+            {
+              value: 'level_2_technical',
+              badge: 'ئاستی 2',
+              title: 'پێداچوونەوەی تەکنیکی داتا یان پڕۆژە',
+              desc: 'پشکنینی پۆرگەکان، چینەکان، خشتەکان، و باشترکردنی کارکردن.',
+              action: 'ئەم ئاستە حجز بکە',
+            },
+            {
+              value: 'level_3_study',
+              badge: 'ئاستی 3',
+              title: 'توێژینەوە و شیکاری شوێنی / پلان',
+              desc: 'شیکاری شوێنی و پلاندانان بۆ پشتیوانی بڕیارەکانی پڕۆژە.',
+              action: 'ئەم ئاستە حجز بکە',
+            },
+            {
+              value: 'level_4_institutional',
+              badge: 'ئاستی 4',
+              title: 'ڕاوێژکاری دامەزراوەیی و چارەسەری',
+              desc: 'دیزاینی چارەسەری شوێنی و ڕێکخستنی داتا بۆ لایەنەکان.',
+              action: 'ئەم ئاستە حجز بکە',
+            },
+          ],
+          bookingPortalHeading: 'دەروازەی ئۆفەر و حجزکردن و پێشکەشکردنی ڕاستەوخۆ',
+          bookingPortalDesc:
+            'داواکارییەکان ڕاستەوخۆ بۆ ئیمەیلی (redar.gis86@gmail.com) دەنێردرێن لەگەڵ ئەگەری ناردن لە ڕێگەی ئیمەیڵ یان کۆپیکردنی پوختە.',
+          tabProposalForm: 'ئۆفەری تەکنیکی و دارایی',
+          tabAdvisoryForm: 'حجزکردنی ڕاوێژکاری',
+          tabCourseForm: 'داواکاری خولی ڕاهێنان',
+          lblPName: 'ناوی لایەنی داواکار *',
+          lblPEmail: 'ئیمەیڵی فەرمی *',
+          lblPPhone: 'ژمارەی مۆبایل / وەتسئەپ',
+          lblPSector: 'کەرتی لایەن *',
+          lblPService: 'بواری خزمەتگوزاری ڕاوێژکاری *',
+          lblPTimeline: 'کاتی پێشنیارکراو *',
+          lblPDeliverable: 'جۆری ئۆفەری داواکراو *',
+          lblPScope: 'پوختەی پڕۆژە، بەرهەمە داواکراوەکان، و داتا بەردەستەکان *',
+          btnSubmitProposal: 'ناردنی داواکاری ئۆفەری تەکنیکی و دارایی',
+          btnCopyProposal: 'کۆپیکردنی پوختەی ئۆفەر',
+          btnMailtoProposal: 'ناردن لە ڕێگەی ئیمەیڵەوە',
+          lblAName: 'ناوی تەواو / ناوی لایەن *',
+          lblAEmail: 'ئیمەیڵ *',
+          lblAPhone: 'ژمارەی مۆبایل / وەتسئەپ',
+          lblALevel: 'ئاستی ڕاوێژکاری خوازراو *',
+          lblADate: 'بەرواری پێشنیارکراو بۆ دانیشتن *',
+          lblAFormat: 'شێوازی دانیشتنی ڕاوێژکاری *',
+          lblABrief: 'پوختەی کێشەی شوێنی یان بواری ڕاوێژکاری *',
+          btnSubmitAdvisory: 'ناردنی داواکاری حجزکردنی ڕاوێژکاری',
+          btnCopyAdvisory: 'کۆپیکردنی پوختەی ڕاوێژکاری',
+          btnMailtoAdvisory: 'ناردن لە ڕێگەی ئیمەیڵەوە',
+          lblCName: 'ناوی تەواو *',
+          lblCEmail: 'ئیمەیڵ *',
+          lblCPhone: 'ژمارەی مۆبایل / وەتسئەپ',
+          lblCCategory: 'پۆلی پێشکەشکار *',
+          lblCOrg: 'لایەن / دامەزراوە *',
+          lblCMonth: 'مانگی خوازراو بۆ خول *',
+          lblCMode: 'شێوازی بەشداربوون *',
+          lblCNotes: 'تێبینی یان ئامانجەکانی ڕاهێنان',
+          btnSubmitCourse: 'ناردنی داواکاری خول',
+          btnCopyCourse: 'کۆپیکردنی پوختەی داواکاری',
+          btnMailtoCourse: 'ناردن لە ڕێگەی ئیمەیڵەوە',
+          sendingText: 'داواکاری دەنێردرێت...',
+          sentSuccess:
+            'داواکارییەکەت بە سەرکەفتوویی بۆ redar.gis86@gmail.com نێردرا. ئەگەر یەکەم جارە، تکایە لینکی چالاککرن لە ئیمەیڵ یان Spam پشتڕاست بکەرەوە.',
+          sentFallback:
+            'ناردنی خۆکار لەم ژینگەیەدا سەرکەوتوو نەبوو؛ دەتوانیت بە ئیمەیڵی ڕاستەوخۆ یان کۆپیکرنێ بینێریت بۆ redar.gis86@gmail.com.',
+          copiedSuccess: 'پوختەی داواکاری بە سەرکەوتوویی کۆپی کرا.',
+          requiredFieldsError: 'تکایە خانە پێویستەکان پڕبکەرەوە پێش ناردن.',
+        },
+        en: {
+          dir: 'ltr',
+          langAttr: 'en',
+          brandName: 'DR. REDAR GIS Consultant',
+          brandTagline: 'Specialized GIS Advisory • Spatial Intelligence • Regional Planning • Applied Training',
+          navHome: 'Dr. Redar GIS Consultant',
+          navProfile: 'Profile',
+          navAdvisory: 'Advisory & Booking',
+          navCurriculum: 'Training Course',
+          scrollTopTitle: 'Back to top',
+          printBtn: 'Print / PDF',
+          themeDark: 'Dark',
+          themeLight: 'Light',
+          heroBadge: 'Specialized Advisory Platform • GIS, Spatial Intelligence & Regional Planning',
+          heroTitle: 'DR. REDAR GIS Consultant',
+          heroSubtitle:
+            'A specialized advisory platform for Geographic Information Systems (GIS), spatial intelligence, and regional planning supporting organizations, projects, and spatial decisions, with complementary training activities.',
+          heroProposalCta: 'Request Technical & Financial Proposal',
+          heroSecondaryCta: 'Book Spatial Advisory',
+          heroPrimaryCta: 'Applied Training (Complementary)',
+          coreServicesHeading: 'Specialized Advisory Services',
+          coreServicesDesc:
+            'Dedicated advisory services across Geographic Information Systems, spatial intelligence, and regional planning.',
+          btnOpenAdvisoryFromHome: 'Levels, Proposals & Booking',
+          coreServices: [
+            {
+              tag: 'GIS & Data Architecture',
+              title: 'Geographic Information Systems (GIS)',
+              desc: 'Spatial data architecture, data quality assurance, and reliable geospatial workflows.',
+            },
+            {
+              tag: 'Spatial Intelligence',
+              title: 'Spatial Intelligence & Analytics',
+              desc: 'Spatial distribution modeling, suitability analysis, and decision support analytics.',
+            },
+            {
+              tag: 'Regional & Urban Planning',
+              title: 'Regional & Urban Planning',
+              desc: 'Land-use analysis, service and infrastructure distribution, and sustainable spatial planning.',
+            },
+          ],
+          projectsHeading: 'Executed Projects & Work Portfolio',
+          projectsDesc:
+            'Selected deliverables, maps, spatial analyses, and practical outcomes for organizations and initiatives.',
+          projects: [
+            {
+              meta: 'Regional Maps & Analytics',
+              title: 'Spatial Distribution & Service Atlases',
+              output: 'Deliverable: High-clarity thematic maps and spatial analytical layers.',
+              result: 'Outcome: Clearer service gaps and prioritized spatial planning.',
+            },
+            {
+              meta: 'Spatial Modeling',
+              title: 'Site Suitability & Environmental Assessment',
+              output: 'Deliverable: Multi-criteria spatial layers and technical reports.',
+              result: 'Outcome: Reduced siting risk and informed project investments.',
+            },
+            {
+              meta: 'Spatial Data Governance',
+              title: 'Geodatabase Structuring & Standards',
+              output: 'Deliverable: Standardized geodatabase schemas and technical guidelines.',
+              result: 'Outcome: Sustainable data quality and aligned team workflows.',
+            },
+          ],
+          workMethodologyHeading: 'Advisory Work Methodology',
+          workMethodologyDesc:
+            'Structured stages from project intake and problem diagnosis to spatial solution delivery and outcomes.',
+          workMethodologySteps: [
+            { step: '01', title: 'Project Intake & Scope Alignment', desc: 'Clarify institutional goals, required deliverables, and available spatial data.' },
+            { step: '02', title: 'Spatial Problem & Data Diagnosis', desc: 'Audit spatial accuracy, data integrity, and underlying geographic patterns.' },
+            { step: '03', title: 'Solution Delivery & Actionable Outputs', desc: 'Provide maps, spatial analyses, and practical recommendations ready for execution.' },
+          ],
+          institutionalSolutionsHeading: 'Institutional Solutions by Client Sector',
+          institutionalSolutionsDesc:
+            'Tailored advisory solutions for government entities, organizations, and the private sector.',
+          institutionalSolutions: [
+            {
+              audience: 'Government & Municipalities',
+              title: 'Regional Planning & Public Services Support',
+              desc: 'Service equity analysis, land-use planning, and infrastructure decision support.',
+            },
+            {
+              audience: 'Organizations & Agencies',
+              title: 'Spatial Analysis for Programs & Interventions',
+              desc: 'Geographic need assessment, accessibility mapping, and spatial impact insights.',
+            },
+            {
+              audience: 'Private Sector & Enterprises',
+              title: 'Spatial Intelligence & Site/Market Studies',
+              desc: 'Expansion analytics, location intelligence, and technical review of spatial projects.',
+            },
+          ],
+          quickPathsTitle: 'Quick Platform Navigation',
+          quickPaths: [
+            {
+              key: 'profile',
+              badge: 'Founder & Principal Geospatial Consultant',
+              title: 'Dr. Redar’s Profile',
+              desc: 'Review advisory leadership, core advisory domains, KPIs, and PDF profile.',
+              cta: 'Open Profile',
+            },
+            {
+              key: 'advisory',
+              badge: 'Proposals, Advisory & Booking',
+              title: 'Advisory, Proposals & Booking',
+              desc: 'Request a technical & financial proposal, book advisory, or apply for a course.',
+              cta: 'Open Advisory & Proposals',
+            },
+            {
+              key: 'curriculum',
+              badge: 'Complementary Activity',
+              title: 'Applied Training (ArcGIS Pro)',
+              desc: '20-hour / 5-day syllabus, grade calculator, and checklist as a complementary activity.',
+              cta: 'Open Training Program',
+            },
+          ],
+          roleBadge: 'Founder & Principal Geospatial Consultant',
+          founderName: 'Dr. Redar Nabil Abdulrahman',
+          founderHeadline: 'Founder & Principal Geospatial Consultant — DR. REDAR GIS Consultant',
+          founderBio:
+            'Dr. Redar leads the advisory platform as Founder & Principal Geospatial Consultant specializing in GIS, spatial intelligence, and regional planning for government, organizations, and the private sector, with complementary ArcGIS Pro training.',
+          coursePill: 'Complementary Training • 20 Hours / 5 Days',
+          courseScheduleMeta: '5 Days × 4 Hours',
+          coursePromoTitle: 'Enroll in the Complementary Course',
+          coursePromoDesc:
+            'Complementary hands-on GIS fundamentals course using ArcGIS Pro (in-person or online) with a final practical project and assessment.',
+          btnJumpBooking: 'Proposal / Advisory / Course',
+          pdfViewLink: 'Open Profile (PDF)',
+          pdfDownloadLink: 'Download PDF',
+          kpis: [
+            { value: 'GIS & Planning', label: 'GIS, Spatial Intelligence & Planning' },
+            { value: '4 Levels', label: 'Spatial Advisory Tiers' },
+            { value: 'B2G / NGO / B2B', label: 'Government, Organizations & Private Sector' },
+            { value: '4 Languages', label: 'Arabic, Badini, Sorani & English' },
+          ],
+          expertiseHeading: 'Core Advisory Expertise & Domains',
+          expertiseItems: [
+            { title: 'GIS & Spatial Intelligence', desc: 'Geodatabase architecture, spatial modeling, and analytical decision support.' },
+            { title: 'Regional & Urban Planning', desc: 'Service distribution, land-use planning, and regional spatial strategy.' },
+            { title: 'Institutional Advisory & Complementary Training', desc: 'Project advisory for organizations alongside practical ArcGIS Pro training.' },
+          ],
+          methodologyHeading: 'Training Methodology & Assessment (Complementary)',
+          methodologyBars: [
+            { label: 'Hands-on Practice & Final Project', pct: 40 },
+            { label: 'Guided ArcGIS Pro Exercises', pct: 30 },
+            { label: 'Theory & Coordinate Concepts', pct: 30 },
+          ],
+          assessmentPills: ['40% Practical Exercises', '40% Final Project', '20% Attendance & Participation'],
+          curriculumBadge: 'Complementary Training • ArcGIS Pro',
+          curriculumTitle: 'GIS Fundamentals Using ArcGIS Pro (20 Hours / 5 Days)',
+          curriculumSubtitle:
+            'Complementary training program: select a day to review objectives, topics, and practical tasks.',
+          curriculumEnrollBtn: 'Apply for Training Course',
+          days: [
+            {
+              day: 1,
+              tab: 'Day 1',
+              title: 'Day 1 (4 Hours): GIS Concepts, Data Models & Coordinate Systems',
+              goal: 'Build core understanding of Vector and Raster models, datums, map projections, and GCS vs. UTM.',
+              topics: ['Core Geographic Terminology', 'Vector vs. Raster Data Models', 'Datum, Ellipsoid & Geographic vs. Projected'],
+              practice: 'Compare spatial features and select an appropriate coordinate system for a study area.',
+            },
+            {
+              day: 2,
+              tab: 'Day 2',
+              title: 'Day 2 (4 Hours): ArcGIS Pro Workspace & Georeferencing',
+              goal: 'Manage projects (.aprx and .gdb) and georeference imagery using control points and residual checks.',
+              topics: ['Creating Projects, Units & UI Layout', 'Georeferencing & Control Points', 'Inspecting Residuals & Saving Outputs'],
+              practice: 'Georeference an image accurately and review control point residuals.',
+            },
+            {
+              day: 3,
+              tab: 'Day 3',
+              title: 'Day 3 (4 Hours): Vector Editing & Table Management',
+              goal: 'Digitize points, lines, and polygons with snapping and calculate lengths, areas, and percentages.',
+              topics: ['Create Feature Class & Edit / Snapping', 'Fields & Data Types Management', 'Calculate Geometry & Calculate Field'],
+              practice: 'Digitize vector layers and calculate areas, lengths, and share percentages.',
+            },
+            {
+              day: 4,
+              tab: 'Day 4',
+              title: 'Day 4 (4 Hours): Cartography, Layout & Geoprocessing',
+              goal: 'Design a complete layout map and execute Buffer, Clip, Intersect, Dissolve, and Project tools.',
+              topics: ['Symbology, Labels & Hillshade', 'Layout Design, Map Elements & Export', 'Buffer, Clip, Dissolve & Define vs. Project'],
+              practice: 'Produce a print-ready layout map and run a geoprocessing workflow.',
+            },
+            {
+              day: 5,
+              tab: 'Day 5',
+              title: 'Day 5 (4 Hours): Spatial Analysis, Imagery, Geodatabase & Final Project',
+              goal: 'Apply interpolation, DEM, NDVI, geodatabases, and topology, and complete the final project.',
+              topics: ['Interpolation, Slope, Watershed & NDVI', 'File Geodatabase, Domains & Topology', 'Final Applied Project Presentation (40%)'],
+              practice: 'Complete and export a full applied spatial project map.',
+            },
+          ],
+          dayGoalLabel: 'Day Objective',
+          dayTopicsLabel: 'Key Topics',
+          dayPracticeLabel: 'Practical Task',
+          calcHeading: 'Program Grade Calculator',
+          calcDesc: 'Enter trainee scores (0–100) for Practical Exercises (40%), Final Project (40%), and Attendance (20%).',
+          lblScorePractical: 'Practical Exercises (40%)',
+          lblScoreProject: 'Final Project (40%)',
+          lblScoreAttendance: 'Attendance & Participation (20%)',
+          calcTotalLabel: 'Weighted Final Score',
+          gradeDistinction: 'Passed with Distinction',
+          gradePass: 'Passed & Certificate Eligible',
+          gradeNeedsReview: 'Needs Additional Requirements',
+          checklistHeading: 'Instructor & Trainee Checklist',
+          checklistItems: [
+            'Install ArcGIS Pro and verify licensing before Day 1.',
+            'Organize project folders and keep data paths clean.',
+            'Verify decimal separator (.) before calculations and interpolation.',
+            'Save edits regularly while digitizing and building layouts.',
+            'Document final project steps and export a clear map.',
+          ],
+          advisoryBadge: 'Advisory Services, Proposals & Enrollment',
+          advisoryTitle: 'Spatial Advisory, Technical & Financial Proposals, and Booking',
+          advisorySubtitle:
+            'Select an advisory level, request a technical & financial proposal, book an advisory session, or apply for the complementary course.',
+          advisoryLevels: [
+            {
+              value: 'level_1_quick',
+              badge: 'Level 1',
+              title: 'Quick Advisory Session',
+              desc: 'Focused guidance on methodology, tool selection, or a specific GIS question.',
+              action: 'Select This Level',
+            },
+            {
+              value: 'level_2_technical',
+              badge: 'Level 2',
+              title: 'Technical Data or Project Review',
+              desc: 'Audit coordinate systems, layers, attribute tables, and workflows with actionable recommendations.',
+              action: 'Select This Level',
+            },
+            {
+              value: 'level_3_study',
+              badge: 'Level 3',
+              title: 'Spatial Analysis / Planning Study',
+              desc: 'Tailored spatial analysis and planning support for project or regional decisions.',
+              action: 'Select This Level',
+            },
+            {
+              value: 'level_4_institutional',
+              badge: 'Level 4',
+              title: 'Institutional Advisory & Solutions',
+              desc: 'Tailored spatial solutions, data governance, and capacity support for organizations.',
+              action: 'Select This Level',
+            },
+          ],
+          bookingPortalHeading: 'Direct Proposal, Booking & Enrollment Portal',
+          bookingPortalDesc:
+            'Submissions are sent directly to redar.gis86@gmail.com with direct email and summary copy options.',
+          tabProposalForm: 'Technical & Financial Proposal',
+          tabAdvisoryForm: 'Book Spatial Advisory',
+          tabCourseForm: 'Course Application',
+          lblPName: 'Requesting Entity / Name *',
+          lblPEmail: 'Official Email Address *',
+          lblPPhone: 'Phone / WhatsApp',
+          lblPSector: 'Client Sector *',
+          lblPService: 'Advisory Service Domain *',
+          lblPTimeline: 'Target Timeline *',
+          lblPDeliverable: 'Proposal Type *',
+          lblPScope: 'Project Summary, Required Deliverables & Available Data *',
+          btnSubmitProposal: 'Submit Technical & Financial Proposal Request',
+          btnCopyProposal: 'Copy Proposal Summary',
+          btnMailtoProposal: 'Send via Email Client',
+          lblAName: 'Full Name / Organization *',
+          lblAEmail: 'Email Address *',
+          lblAPhone: 'Phone / WhatsApp',
+          lblALevel: 'Advisory Level *',
+          lblADate: 'Preferred Session Date *',
+          lblAFormat: 'Session Format *',
+          lblABrief: 'Spatial Challenge or Advisory Scope *',
+          btnSubmitAdvisory: 'Submit Advisory Booking',
+          btnCopyAdvisory: 'Copy Advisory Summary',
+          btnMailtoAdvisory: 'Send via Email Client',
+          lblCName: 'Full Name *',
+          lblCEmail: 'Email Address *',
+          lblCPhone: 'Phone / WhatsApp',
+          lblCCategory: 'Applicant Category *',
+          lblCOrg: 'Organization Type *',
+          lblCMonth: 'Preferred Course Month *',
+          lblCMode: 'Attendance Mode *',
+          lblCNotes: 'Notes or Training Goals',
+          btnSubmitCourse: 'Submit Course Application',
+          btnCopyCourse: 'Copy Request Summary',
+          btnMailtoCourse: 'Send via Email Client',
+          sendingText: 'Sending request...',
+          sentSuccess:
+            'Your request has been sent to redar.gis86@gmail.com. If this is your first submission, please confirm the activation link in your inbox or Spam folder.',
+          sentFallback:
+            'Automatic submission was unavailable in this environment; use the direct email link or copy the summary to send to redar.gis86@gmail.com.',
+          copiedSuccess: 'Request summary copied to clipboard.',
+          requiredFieldsError: 'Please complete all required fields before submitting.',
+        },
+      };
+
+      const state = {
+        lang: 'ar',
+        activePage: 'home',
+        activeFormTab: 'proposal',
+        selectedDay: 1,
+        scorePractical: 85,
+        scoreProject: 90,
+        scoreAttendance: 95,
+        checklistState: [false, false, false, false, false],
+      };
+
+      let isAdvisoryMenuOpen = false;
+
+      function setTextById(id, text) {
+        const el = document.getElementById(id);
+        if (el && typeof text === 'string') {
+          el.textContent = text;
+        }
+      }
+
+      function positionAdvisoryDropdownMenu() {
+        const menu = document.getElementById('advisory-levels-dropdown-menu');
+        const arrowBtn = document.getElementById('advisory-arrow-toggle-btn');
+        if (!menu || !arrowBtn) return;
+
+        const rect = arrowBtn.getBoundingClientRect();
+        const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+        const menuWidth = Math.min(320, window.innerWidth - 24);
+        menu.style.width = `${menuWidth}px`;
+        menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+
+        if (isRtl) {
+          const rightPos = Math.max(12, Math.min(window.innerWidth - menuWidth - 12, window.innerWidth - rect.right));
+          menu.style.right = `${Math.round(rightPos)}px`;
+          menu.style.left = 'auto';
+        } else {
+          const leftPos = Math.max(12, Math.min(window.innerWidth - menuWidth - 12, rect.left));
+          menu.style.left = `${Math.round(leftPos)}px`;
+          menu.style.right = 'auto';
+        }
+      }
+
+      function setAdvisoryDropdownOpen(open) {
+        isAdvisoryMenuOpen = Boolean(open);
+        const menu = document.getElementById('advisory-levels-dropdown-menu');
+        const arrowBtn = document.getElementById('advisory-arrow-toggle-btn');
+        const arrowIcon = document.getElementById('advisory-arrow-icon');
+
+        if (menu) {
+          if (isAdvisoryMenuOpen) {
+            positionAdvisoryDropdownMenu();
+            menu.classList.remove('hidden');
+          } else {
+            menu.classList.add('hidden');
+          }
+        }
+        if (arrowBtn) {
+          arrowBtn.setAttribute('aria-expanded', isAdvisoryMenuOpen ? 'true' : 'false');
+        }
+        if (arrowIcon) {
+          if (isAdvisoryMenuOpen) {
+            arrowIcon.classList.add('rotate-180');
+          } else {
+            arrowIcon.classList.remove('rotate-180');
+          }
+        }
+      }
+
+      function updateScrollToTopButton() {
+        const btn = document.getElementById('scroll-to-top-btn');
+        if (!btn) return;
+        const shouldShow = window.scrollY > 280;
+        if (shouldShow) {
+          btn.classList.remove('opacity-0', 'pointer-events-none');
+          btn.classList.add('opacity-100');
+        } else {
+          btn.classList.add('opacity-0', 'pointer-events-none');
+          btn.classList.remove('opacity-100');
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.lang && TRANSLATIONS[parsed.lang]) state.lang = parsed.lang;
+            if (parsed.activePage && VALID_PAGES.includes(parsed.activePage)) {
+              state.activePage = parsed.activePage;
+            }
+            if (['proposal', 'advisory', 'course'].includes(parsed.activeFormTab)) {
+              state.activeFormTab = parsed.activeFormTab;
+            }
+            if (Number(parsed.selectedDay) >= 1 && Number(parsed.selectedDay) <= 5) {
+              state.selectedDay = Number(parsed.selectedDay);
+            }
+            if (parsed.scorePractical !== undefined) state.scorePractical = Number(parsed.scorePractical) || 0;
+            if (parsed.scoreProject !== undefined) state.scoreProject = Number(parsed.scoreProject) || 0;
+            if (parsed.scoreAttendance !== undefined) state.scoreAttendance = Number(parsed.scoreAttendance) || 0;
+            if (Array.isArray(parsed.checklistState) && parsed.checklistState.length === 5) {
+              state.checklistState = parsed.checklistState.map(Boolean);
+            }
+          }
+        } catch (err) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {}
+      }
+
+      function applyTheme(isDark) {
+        const htmlEl = document.documentElement;
+        if (isDark) {
+          htmlEl.classList.add('dark');
+        } else {
+          htmlEl.classList.remove('dark');
+        }
+        try {
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        } catch (err) {}
+        updateThemeButtonText();
+      }
+
+      function initTheme() {
+        let isDark = false;
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (saved === 'dark') {
+            isDark = true;
+          } else if (saved === 'light') {
+            isDark = false;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            isDark = true;
+          }
+        } catch (err) {}
+        applyTheme(isDark);
+      }
+
+      function updateThemeButtonText() {
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+        const isDark = document.documentElement.classList.contains('dark');
+        setTextById('theme-toggle-btn', isDark ? t.themeLight : t.themeDark);
+      }
+
+      function applyMobilePageVisibility() {
+        const isMobile = window.innerWidth < 768;
+        const sections = document.querySelectorAll('section[data-page]');
+        sections.forEach((sec) => {
+          const pageKey = sec.getAttribute('data-page');
+          if (isMobile) {
+            if (pageKey === state.activePage) {
+              sec.classList.remove('mobile-hidden-page');
+            } else {
+              sec.classList.add('mobile-hidden-page');
+            }
+          } else {
+            sec.classList.remove('mobile-hidden-page');
+          }
+        });
+      }
+
+      function updateActiveNavStyles() {
+        const desktopBtns = document.querySelectorAll('[data-nav-btn]');
+        desktopBtns.forEach((btn) => {
+          const isActive = btn.getAttribute('data-nav-btn') === state.activePage;
+          const isHomeBtn = btn.getAttribute('data-nav-btn') === 'home';
+          const isAdvisoryBtn = btn.getAttribute('data-nav-btn') === 'advisory';
+
+          if (isAdvisoryBtn) {
+            btn.className = isActive
+              ? 'px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer bg-sky-700 text-white'
+              : 'px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800';
+
+            const arrowBtn = document.getElementById('advisory-arrow-toggle-btn');
+            if (arrowBtn) {
+              arrowBtn.className = isActive
+                ? 'px-2.5 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer border-s border-white/25 flex items-center justify-center bg-sky-700 hover:bg-sky-800 text-white'
+                : 'px-2.5 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer border-s border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800';
+            }
+            return;
+          }
+
+          btn.className = isActive
+            ? `${isHomeBtn ? 'inline-flex items-center gap-2 ' : ''}px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer shrink-0 bg-sky-700 text-white shadow-sm`
+            : `${isHomeBtn ? 'inline-flex items-center gap-2 ' : ''}px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer shrink-0 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800`;
+        });
+
+        const mobileBtns = document.querySelectorAll('[data-mobile-nav]');
+        mobileBtns.forEach((btn) => {
+          const isActive = btn.getAttribute('data-mobile-nav') === state.activePage;
+          btn.className = isActive
+            ? 'py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-extrabold text-center truncate cursor-pointer bg-sky-700 text-white'
+            : 'py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-extrabold text-center truncate cursor-pointer text-slate-600 dark:text-slate-300';
+        });
+      }
+
+      function triggerPageEnterAnimation(pageKey) {
+        const target = document.getElementById(pageKey);
+        if (!target) return;
+        target.classList.remove('page-enter');
+        void target.offsetWidth;
+        target.classList.add('page-enter');
+      }
+
+      function navigateToPage(pageKey, options = {}) {
+        setAdvisoryDropdownOpen(false);
+        const validPage = VALID_PAGES.includes(pageKey) ? pageKey : 'home';
+        state.activePage = validPage;
+        saveState();
+        applyMobilePageVisibility();
+        updateActiveNavStyles();
+        triggerPageEnterAnimation(validPage);
+
+        if (options.updateHash) {
+          try {
+            history.replaceState(null, '', `#${validPage}`);
+          } catch (err) {}
+        }
+
+        if (options.scroll) {
+          const el = document.getElementById(validPage);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+      }
+
+      function switchFormTab(tabName, options = {}) {
+        const validTab = ['proposal', 'advisory', 'course'].includes(tabName) ? tabName : 'proposal';
+        state.activeFormTab = validTab;
+        saveState();
+
+        const proposalForm = document.getElementById('proposal-request-form');
+        const advisoryForm = document.getElementById('advisory-booking-form');
+        const courseForm = document.getElementById('course-application-form');
+
+        const proposalTabBtn = document.getElementById('tab-proposal-form');
+        const advisoryTabBtn = document.getElementById('tab-advisory-form');
+        const courseTabBtn = document.getElementById('tab-course-form');
+
+        const inactiveClass =
+          'w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-center bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700';
+
+        if (proposalForm) proposalForm.classList.toggle('hidden', validTab !== 'proposal');
+        if (advisoryForm) advisoryForm.classList.toggle('hidden', validTab !== 'advisory');
+        if (courseForm) courseForm.classList.toggle('hidden', validTab !== 'course');
+
+        if (proposalTabBtn) {
+          proposalTabBtn.className =
+            validTab === 'proposal'
+              ? 'w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-center bg-sky-700 text-white shadow-sm'
+              : inactiveClass;
+        }
+        if (advisoryTabBtn) {
+          advisoryTabBtn.className =
+            validTab === 'advisory'
+              ? 'w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-center bg-teal-700 text-white shadow-sm'
+              : inactiveClass;
+        }
+        if (courseTabBtn) {
+          courseTabBtn.className =
+            validTab === 'course'
+              ? 'w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-center bg-sky-700 text-white shadow-sm'
+              : inactiveClass;
+        }
+
+        if (options.focusFirst) {
+          const focusId = validTab === 'advisory' ? 'a-name' : validTab === 'course' ? 'c-name' : 'p-name';
+          const focusTarget = document.getElementById(focusId);
+          if (focusTarget) {
+            setTimeout(() => {
+              focusTarget.focus({ preventScroll: true });
+            }, 120);
+          }
+        }
+      }
+
+      function scrollToBookingForm(tabName = null) {
+        setAdvisoryDropdownOpen(false);
+        if (tabName) {
+          switchFormTab(tabName, { focusFirst: false });
+        }
+        state.activePage = 'advisory';
+        saveState();
+        applyMobilePageVisibility();
+        updateActiveNavStyles();
+
+        const portal = document.getElementById('booking-portal');
+        if (portal) {
+          portal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        const focusId =
+          state.activeFormTab === 'advisory' ? 'a-name' : state.activeFormTab === 'course' ? 'c-name' : 'p-name';
+        const firstInput = document.getElementById(focusId);
+        if (firstInput) {
+          setTimeout(() => {
+            firstInput.focus({ preventScroll: true });
+          }, 260);
+        }
+      }
+
+      function renderDayDetails() {
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+        const tabsContainer = document.getElementById('day-tabs');
+        const detailContainer = document.getElementById('day-detail-card');
+        if (!tabsContainer || !detailContainer || !Array.isArray(t.days)) return;
+
+        tabsContainer.innerHTML = '';
+        t.days.forEach((d) => {
+          const isSelected = d.day === state.selectedDay;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = d.tab;
+          btn.className = isSelected
+            ? 'px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-700 text-white shadow-sm transition cursor-pointer'
+            : 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer';
+          btn.addEventListener('click', () => {
+            state.selectedDay = d.day;
+            saveState();
+            renderDayDetails();
+          });
+          tabsContainer.appendChild(btn);
+        });
+
+        const currentDay = t.days.find((d) => d.day === state.selectedDay) || t.days[0];
+        detailContainer.innerHTML = '';
+
+        const h3 = document.createElement('h3');
+        h3.className = 'text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white';
+        h3.textContent = currentDay.title;
+
+        const goalWrap = document.createElement('div');
+        goalWrap.className = 'space-y-1';
+        const goalLbl = document.createElement('div');
+        goalLbl.className = 'text-xs font-extrabold text-sky-700 dark:text-sky-400';
+        goalLbl.textContent = t.dayGoalLabel;
+        const goalTxt = document.createElement('p');
+        goalTxt.className = 'text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed';
+        goalTxt.textContent = currentDay.goal;
+        goalWrap.appendChild(goalLbl);
+        goalWrap.appendChild(goalTxt);
+
+        const topicsWrap = document.createElement('div');
+        topicsWrap.className = 'space-y-1.5';
+        const topicsLbl = document.createElement('div');
+        topicsLbl.className = 'text-xs font-extrabold text-sky-700 dark:text-sky-400';
+        topicsLbl.textContent = t.dayTopicsLabel;
+        const ul = document.createElement('ul');
+        ul.className = 'list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-700 dark:text-slate-200';
+        currentDay.topics.forEach((tp) => {
+          const li = document.createElement('li');
+          li.textContent = tp;
+          ul.appendChild(li);
+        });
+        topicsWrap.appendChild(topicsLbl);
+        topicsWrap.appendChild(ul);
+
+        const pracWrap = document.createElement('div');
+        pracWrap.className = 'rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3.5 space-y-1';
+        const pracLbl = document.createElement('div');
+        pracLbl.className = 'text-xs font-extrabold text-emerald-700 dark:text-emerald-400';
+        pracLbl.textContent = t.dayPracticeLabel;
+        const pracTxt = document.createElement('p');
+        pracTxt.className = 'text-xs sm:text-sm text-slate-700 dark:text-slate-200';
+        pracTxt.textContent = currentDay.practice;
+        pracWrap.appendChild(pracLbl);
+        pracWrap.appendChild(pracTxt);
+
+        detailContainer.appendChild(h3);
+        detailContainer.appendChild(goalWrap);
+        detailContainer.appendChild(topicsWrap);
+        detailContainer.appendChild(pracWrap);
+      }
+
+      function renderCalculator() {
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+        const clamp = (val) => Math.max(0, Math.min(100, Number(val) || 0));
+
+        const pInput = document.getElementById('score-practical');
+        const prInput = document.getElementById('score-project');
+        const aInput = document.getElementById('score-attendance');
+
+        const p = clamp(pInput ? pInput.value : state.scorePractical);
+        const pr = clamp(prInput ? prInput.value : state.scoreProject);
+        const a = clamp(aInput ? aInput.value : state.scoreAttendance);
+
+        state.scorePractical = p;
+        state.scoreProject = pr;
+        state.scoreAttendance = a;
+
+        const weighted = (p * 0.4 + pr * 0.4 + a * 0.2).toFixed(1);
+        const numericScore = parseFloat(weighted);
+
+        setTextById('calc-total-label', t.calcTotalLabel);
+        setTextById('calc-total-value', `${weighted}%`);
+
+        let statusText = t.gradeNeedsReview;
+        let statusClass = 'text-xs sm:text-sm font-extrabold text-amber-600 dark:text-amber-400 mt-0.5';
+        if (numericScore >= 85) {
+          statusText = t.gradeDistinction;
+          statusClass = 'text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-400 mt-0.5';
+        } else if (numericScore >= 60) {
+          statusText = t.gradePass;
+          statusClass = 'text-xs sm:text-sm font-extrabold text-sky-700 dark:text-sky-400 mt-0.5';
+        }
+
+        const badgeEl = document.getElementById('calc-status-badge');
+        if (badgeEl) {
+          badgeEl.textContent = statusText;
+          badgeEl.className = statusClass;
+        }
+      }
+
+      function renderChecklist() {
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+        const container = document.getElementById('checklist-items');
+        if (!container || !Array.isArray(t.checklistItems)) return;
+
+        container.innerHTML = '';
+        t.checklistItems.forEach((labelText, idx) => {
+          const checked = Boolean(state.checklistState[idx]);
+          const row = document.createElement('label');
+          row.className =
+            'flex items-start gap-2.5 sm:gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 cursor-pointer select-none';
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.className = 'mt-0.5 w-4 h-4 shrink-0 accent-sky-700 cursor-pointer';
+          cb.addEventListener('change', () => {
+            state.checklistState[idx] = cb.checked;
+            saveState();
+            renderChecklist();
+          });
+
+          const span = document.createElement('span');
+          span.textContent = labelText;
+          span.className = checked
+            ? 'text-xs sm:text-sm line-through text-slate-400 dark:text-slate-500'
+            : 'text-xs sm:text-sm text-slate-700 dark:text-slate-200';
+
+          row.appendChild(cb);
+          row.appendChild(span);
+          container.appendChild(row);
+        });
+      }
+
+      function renderAdvisoryLevels() {
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+        const grid = document.getElementById('advisory-levels-grid');
+        const dropdownMenu = document.getElementById('advisory-levels-dropdown-menu');
+        const levelSelect = document.getElementById('a-level');
+        const currentSelectedLevel = levelSelect ? levelSelect.value : 'level_1_quick';
+
+        if (dropdownMenu && Array.isArray(t.advisoryLevels)) {
+          dropdownMenu.innerHTML = '';
+          t.advisoryLevels.forEach((lvl) => {
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.setAttribute('role', 'menuitem');
+            itemBtn.className =
+              'w-full text-start px-3 py-2.5 rounded-xl hover:bg-teal-50 dark:hover:bg-teal-950/60 transition cursor-pointer flex flex-col gap-0.5';
+
+            const topRow = document.createElement('span');
+            topRow.className = 'flex items-center gap-2 text-xs font-extrabold text-teal-800 dark:text-teal-300';
+            topRow.textContent = `${lvl.badge} — ${lvl.title}`;
+
+            const subRow = document.createElement('span');
+            subRow.className = 'text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2 leading-snug';
+            subRow.textContent = lvl.desc;
+
+            itemBtn.appendChild(topRow);
+            itemBtn.appendChild(subRow);
+
+            itemBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (levelSelect) {
+                levelSelect.value = lvl.value;
+              }
+              scrollToBookingForm('advisory');
+            });
+
+            dropdownMenu.appendChild(itemBtn);
+          });
+        }
+
+        if (!grid || !Array.isArray(t.advisoryLevels)) return;
+
+        grid.innerHTML = '';
+        t.advisoryLevels.forEach((lvl) => {
+          const card = document.createElement('div');
+          card.className =
+            'rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 flex flex-col justify-between gap-3';
+
+          const top = document.createElement('div');
+          top.className = 'space-y-1.5';
+          const bdg = document.createElement('span');
+          bdg.className =
+            'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300';
+          bdg.textContent = lvl.badge;
+          const h4 = document.createElement('h4');
+          h4.className = 'text-sm font-extrabold text-slate-900 dark:text-white';
+          h4.textContent = lvl.title;
+          const p = document.createElement('p');
+          p.className = 'text-xs text-slate-600 dark:text-slate-300 leading-relaxed';
+          p.textContent = lvl.desc;
+          top.appendChild(bdg);
+          top.appendChild(h4);
+          top.appendChild(p);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'w-full px-3 py-2 rounded-xl text-xs font-extrabold bg-teal-700 hover:bg-teal-800 text-white transition cursor-pointer no-print';
+          btn.textContent = lvl.action;
+          btn.addEventListener('click', () => {
+            const selectEl = document.getElementById('a-level');
+            if (selectEl) {
+              selectEl.value = lvl.value;
+            }
+            scrollToBookingForm('advisory');
+          });
+
+          card.appendChild(top);
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+
+        if (levelSelect && currentSelectedLevel) {
+          levelSelect.value = currentSelectedLevel;
+        }
+      }
+
+      function renderHomeSections(t) {
+        setTextById('core-services-heading', t.coreServicesHeading);
+        setTextById('core-services-desc', t.coreServicesDesc);
+        setTextById('btn-open-advisory-from-home', t.btnOpenAdvisoryFromHome);
+
+        const servicesGrid = document.getElementById('core-services-grid');
+        if (servicesGrid && Array.isArray(t.coreServices)) {
+          servicesGrid.innerHTML = '';
+          t.coreServices.forEach((srv) => {
+            const card = document.createElement('div');
+            card.className =
+              'rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2';
+            const tag = document.createElement('span');
+            tag.className =
+              'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300';
+            tag.textContent = srv.tag;
+            const h3 = document.createElement('h3');
+            h3.className = 'text-sm sm:text-base font-extrabold text-slate-900 dark:text-white';
+            h3.textContent = srv.title;
+            const p = document.createElement('p');
+            p.className = 'text-xs text-slate-600 dark:text-slate-300 leading-relaxed';
+            p.textContent = srv.desc;
+            card.appendChild(tag);
+            card.appendChild(h3);
+            card.appendChild(p);
+            servicesGrid.appendChild(card);
+          });
+        }
+
+        setTextById('projects-heading', t.projectsHeading);
+        setTextById('projects-desc', t.projectsDesc);
+
+        const projectsGrid = document.getElementById('projects-grid');
+        if (projectsGrid && Array.isArray(t.projects)) {
+          projectsGrid.innerHTML = '';
+          t.projects.forEach((prj) => {
+            const card = document.createElement('div');
+            card.className =
+              'rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2';
+            const meta = document.createElement('span');
+            meta.className =
+              'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300';
+            meta.textContent = prj.meta;
+            const h3 = document.createElement('h3');
+            h3.className = 'text-sm sm:text-base font-extrabold text-slate-900 dark:text-white';
+            h3.textContent = prj.title;
+            const outP = document.createElement('p');
+            outP.className = 'text-xs text-slate-700 dark:text-slate-200 leading-relaxed';
+            outP.textContent = prj.output;
+            const resP = document.createElement('p');
+            resP.className = 'text-xs font-bold text-sky-700 dark:text-sky-400 leading-relaxed';
+            resP.textContent = prj.result;
+            card.appendChild(meta);
+            card.appendChild(h3);
+            card.appendChild(outP);
+            card.appendChild(resP);
+            projectsGrid.appendChild(card);
+          });
+        }
+
+        setTextById('work-methodology-heading', t.workMethodologyHeading);
+        setTextById('work-methodology-desc', t.workMethodologyDesc);
+
+        const stepsWrap = document.getElementById('work-methodology-steps');
+        if (stepsWrap && Array.isArray(t.workMethodologySteps)) {
+          stepsWrap.innerHTML = '';
+          t.workMethodologySteps.forEach((st) => {
+            const row = document.createElement('div');
+            row.className =
+              'rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5 flex items-start gap-3';
+            const badge = document.createElement('span');
+            badge.className =
+              'shrink-0 w-8 h-8 rounded-xl bg-sky-700 text-white text-xs font-extrabold flex items-center justify-center';
+            badge.textContent = st.step;
+            const body = document.createElement('div');
+            body.className = 'space-y-0.5';
+            const h3 = document.createElement('h3');
+            h3.className = 'text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white';
+            h3.textContent = st.title;
+            const p = document.createElement('p');
+            p.className = 'text-xs text-slate-600 dark:text-slate-300 leading-relaxed';
+            p.textContent = st.desc;
+            body.appendChild(h3);
+            body.appendChild(p);
+            row.appendChild(badge);
+            row.appendChild(body);
+            stepsWrap.appendChild(row);
+          });
+        }
+
+        setTextById('institutional-solutions-heading', t.institutionalSolutionsHeading);
+        setTextById('institutional-solutions-desc', t.institutionalSolutionsDesc);
+
+        const instGrid = document.getElementById('institutional-solutions-grid');
+        if (instGrid && Array.isArray(t.institutionalSolutions)) {
+          instGrid.innerHTML = '';
+          t.institutionalSolutions.forEach((sol) => {
+            const row = document.createElement('div');
+            row.className =
+              'rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5 space-y-1';
+            const aud = document.createElement('span');
+            aud.className =
+              'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200/80 dark:bg-slate-700 text-slate-800 dark:text-slate-100';
+            aud.textContent = sol.audience;
+            const h3 = document.createElement('h3');
+            h3.className = 'text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white';
+            h3.textContent = sol.title;
+            const p = document.createElement('p');
+            p.className = 'text-xs text-slate-600 dark:text-slate-300 leading-relaxed';
+            p.textContent = sol.desc;
+            row.appendChild(aud);
+            row.appendChild(h3);
+            row.appendChild(p);
+            instGrid.appendChild(row);
+          });
+        }
+      }
+
+      function renderAll() {
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+        document.documentElement.setAttribute('dir', t.dir);
+        document.documentElement.setAttribute('lang', t.langAttr);
+        document.body.className =
+          state.lang === 'en'
+            ? 'has-bottom-nav min-h-screen antialiased font-en selection:bg-sky-200 selection:text-sky-950 dark:selection:bg-sky-800 dark:selection:text-white'
+            : state.lang === 'ku_badini' || state.lang === 'ku_sorani'
+            ? 'has-bottom-nav min-h-screen antialiased font-ku selection:bg-sky-200 selection:text-sky-950 dark:selection:bg-sky-800 dark:selection:text-white'
+            : 'has-bottom-nav min-h-screen antialiased font-sans selection:bg-sky-200 selection:text-sky-950 dark:selection:bg-sky-800 dark:selection:text-white';
+
+        const langSelect = document.getElementById('lang-select');
+        if (langSelect) langSelect.value = state.lang;
+
+        setTextById('brand-main-name', t.brandName);
+        setTextById('brand-tagline', t.brandTagline);
+        setTextById('print-pdf-btn', t.printBtn);
+        updateThemeButtonText();
+
+        const scrollTopBtn = document.getElementById('scroll-to-top-btn');
+        if (scrollTopBtn) {
+          scrollTopBtn.setAttribute('aria-label', t.scrollTopTitle);
+          scrollTopBtn.setAttribute('title', t.scrollTopTitle);
+        }
+
+        document.querySelectorAll('[data-page-link]').forEach((el) => {
+          const key = el.getAttribute('data-page-link');
+          const labelTarget = el.querySelector('[data-nav-label]') || el;
+          if (key === 'home') labelTarget.textContent = t.navHome;
+          if (key === 'profile') labelTarget.textContent = t.navProfile;
+          if (key === 'advisory') labelTarget.textContent = t.navAdvisory;
+          if (key === 'curriculum') labelTarget.textContent = t.navCurriculum;
+        });
+
+        setTextById('advisory-main-nav-btn', t.navAdvisory);
+
+        setTextById('hero-badge', t.heroBadge);
+        setTextById('hero-title', t.heroTitle);
+        setTextById('hero-subtitle', t.heroSubtitle);
+        setTextById('hero-proposal-cta', t.heroProposalCta);
+        setTextById('hero-secondary-cta', t.heroSecondaryCta);
+        setTextById('hero-primary-cta', t.heroPrimaryCta);
+        setTextById('quick-paths-title', t.quickPathsTitle);
+
+        renderHomeSections(t);
+
+        const pathsGrid = document.getElementById('quick-paths-grid');
+        if (pathsGrid && Array.isArray(t.quickPaths)) {
+          pathsGrid.innerHTML = '';
+          t.quickPaths.forEach((item) => {
+            const card = document.createElement('div');
+            card.className =
+              'surface-card card-print rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3.5 sm:gap-4';
+
+            const top = document.createElement('div');
+            top.className = 'space-y-2';
+            const bdg = document.createElement('span');
+            bdg.className =
+              'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800';
+            bdg.textContent = item.badge;
+            const h3 = document.createElement('h3');
+            h3.className = 'text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white';
+            h3.textContent = item.title;
+            const p = document.createElement('p');
+            p.className = 'text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed';
+            p.textContent = item.desc;
+            top.appendChild(bdg);
+            top.appendChild(h3);
+            top.appendChild(p);
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className =
+              'w-full sm:w-auto self-start px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-700 hover:bg-sky-800 text-white transition cursor-pointer no-print text-center';
+            btn.textContent = item.cta;
+            btn.addEventListener('click', () => {
+              navigateToPage(item.key, { scroll: true, updateHash: true });
+            });
+
+            card.appendChild(top);
+            card.appendChild(btn);
+            pathsGrid.appendChild(card);
+          });
+        }
+
+        setTextById('role-badge', t.roleBadge);
+        setTextById('founder-name', t.founderName);
+        setTextById('founder-headline', t.founderHeadline);
+        setTextById('founder-bio', t.founderBio);
+        setTextById('course-pill', t.coursePill);
+        setTextById('course-schedule-meta', t.courseScheduleMeta);
+        setTextById('course-promo-title', t.coursePromoTitle);
+        setTextById('course-promo-desc', t.coursePromoDesc);
+        setTextById('btn-jump-booking', t.btnJumpBooking);
+        setTextById('pdf-view-link', t.pdfViewLink);
+        setTextById('pdf-download-link', t.pdfDownloadLink);
+
+        const kpiGrid = document.getElementById('kpi-grid');
+        if (kpiGrid && Array.isArray(t.kpis)) {
+          kpiGrid.innerHTML = '';
+          t.kpis.forEach((k) => {
+            const box = document.createElement('div');
+            box.className =
+              'rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5 sm:p-4 space-y-1';
+            const val = document.createElement('div');
+            val.className = 'text-base sm:text-xl font-extrabold text-sky-700 dark:text-sky-400 break-words';
+            val.textContent = k.value;
+            const lbl = document.createElement('div');
+            lbl.className = 'text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 leading-snug';
+            lbl.textContent = k.label;
+            box.appendChild(val);
+            box.appendChild(lbl);
+            kpiGrid.appendChild(box);
+          });
+        }
+
+        setTextById('expertise-heading', t.expertiseHeading);
+        const expList = document.getElementById('expertise-list');
+        if (expList && Array.isArray(t.expertiseItems)) {
+          expList.innerHTML = '';
+          t.expertiseItems.forEach((item) => {
+            const box = document.createElement('div');
+            box.className =
+              'rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5 sm:p-4 space-y-1';
+            const h4 = document.createElement('h4');
+            h4.className = 'text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white';
+            h4.textContent = item.title;
+            const p = document.createElement('p');
+            p.className = 'text-xs text-slate-600 dark:text-slate-300 leading-relaxed';
+            p.textContent = item.desc;
+            box.appendChild(h4);
+            box.appendChild(p);
+            expList.appendChild(box);
+          });
+        }
+
+        setTextById('methodology-heading', t.methodologyHeading);
+        const barsWrap = document.getElementById('methodology-bars');
+        if (barsWrap && Array.isArray(t.methodologyBars)) {
+          barsWrap.innerHTML = '';
+          t.methodologyBars.forEach((b) => {
+            const wrap = document.createElement('div');
+            wrap.className = 'space-y-1.5';
+            const head = document.createElement('div');
+            head.className = 'flex items-center justify-between gap-2 text-xs font-bold';
+            const l = document.createElement('span');
+            l.textContent = b.label;
+            const r = document.createElement('span');
+            r.className = 'shrink-0';
+            r.textContent = `${b.pct}%`;
+            head.appendChild(l);
+            head.appendChild(r);
+
+            const track = document.createElement('div');
+            track.className = 'w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden';
+            const fill = document.createElement('div');
+            fill.className = 'h-full rounded-full bg-sky-700 dark:bg-sky-500';
+            fill.style.width = `${b.pct}%`;
+            track.appendChild(fill);
+
+            wrap.appendChild(head);
+            wrap.appendChild(track);
+            barsWrap.appendChild(wrap);
+          });
+        }
+
+        const pillsWrap = document.getElementById('assessment-pills');
+        if (pillsWrap && Array.isArray(t.assessmentPills)) {
+          pillsWrap.innerHTML = '';
+          t.assessmentPills.forEach((txt) => {
+            const sp = document.createElement('span');
+            sp.className =
+              'px-3 py-1 rounded-full text-xs font-bold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800';
+            sp.textContent = txt;
+            pillsWrap.appendChild(sp);
+          });
+        }
+
+        setTextById('curriculum-badge', t.curriculumBadge);
+        setTextById('curriculum-title', t.curriculumTitle);
+        setTextById('curriculum-subtitle', t.curriculumSubtitle);
+        setTextById('curriculum-enroll-btn', t.curriculumEnrollBtn);
+        setTextById('calc-heading', t.calcHeading);
+        setTextById('calc-desc', t.calcDesc);
+        setTextById('lbl-score-practical', t.lblScorePractical);
+        setTextById('lbl-score-project', t.lblScoreProject);
+        setTextById('lbl-score-attendance', t.lblScoreAttendance);
+        setTextById('checklist-heading', t.checklistHeading);
+
+        renderDayDetails();
+        renderCalculator();
+        renderChecklist();
+
+        setTextById('advisory-badge', t.advisoryBadge);
+        setTextById('advisory-title', t.advisoryTitle);
+        setTextById('advisory-subtitle', t.advisorySubtitle);
+        renderAdvisoryLevels();
+
+        setTextById('booking-portal-heading', t.bookingPortalHeading);
+        setTextById('booking-portal-desc', t.bookingPortalDesc);
+        setTextById('tab-proposal-form', t.tabProposalForm);
+        setTextById('tab-advisory-form', t.tabAdvisoryForm);
+        setTextById('tab-course-form', t.tabCourseForm);
+
+        setTextById('lbl-p-name', t.lblPName);
+        setTextById('lbl-p-email', t.lblPEmail);
+        setTextById('lbl-p-phone', t.lblPPhone);
+        setTextById('lbl-p-sector', t.lblPSector);
+        setTextById('lbl-p-service', t.lblPService);
+        setTextById('lbl-p-timeline', t.lblPTimeline);
+        setTextById('lbl-p-deliverable', t.lblPDeliverable);
+        setTextById('lbl-p-scope', t.lblPScope);
+        setTextById('btn-submit-proposal', t.btnSubmitProposal);
+        setTextById('btn-copy-proposal', t.btnCopyProposal);
+        setTextById('btn-mailto-proposal', t.btnMailtoProposal);
+
+        setTextById('lbl-a-name', t.lblAName);
+        setTextById('lbl-a-email', t.lblAEmail);
+        setTextById('lbl-a-phone', t.lblAPhone);
+        setTextById('lbl-a-level', t.lblALevel);
+        setTextById('lbl-a-date', t.lblADate);
+        setTextById('lbl-a-format', t.lblAFormat);
+        setTextById('lbl-a-brief', t.lblABrief);
+        setTextById('btn-submit-advisory', t.btnSubmitAdvisory);
+        setTextById('btn-copy-advisory', t.btnCopyAdvisory);
+        setTextById('btn-mailto-advisory', t.btnMailtoAdvisory);
+
+        setTextById('lbl-c-name', t.lblCName);
+        setTextById('lbl-c-email', t.lblCEmail);
+        setTextById('lbl-c-phone', t.lblCPhone);
+        setTextById('lbl-c-category', t.lblCCategory);
+        setTextById('lbl-c-org', t.lblCOrg);
+        setTextById('lbl-c-month', t.lblCMonth);
+        setTextById('lbl-c-mode', t.lblCMode);
+        setTextById('lbl-c-notes', t.lblCNotes);
+        setTextById('btn-submit-course', t.btnSubmitCourse);
+        setTextById('btn-copy-course', t.btnCopyCourse);
+        setTextById('btn-mailto-course', t.btnMailtoCourse);
+
+        switchFormTab(state.activeFormTab, { focusFirst: false });
+        applyMobilePageVisibility();
+        updateActiveNavStyles();
+        updateScrollToTopButton();
+      }
+
+      function showFeedbackMessage(type, text, mailtoHref = null) {
+        const box = document.getElementById('form-feedback-box');
+        if (!box) return;
+
+        box.classList.remove('hidden');
+        if (type === 'success') {
+          box.className =
+            'rounded-2xl p-4 text-xs sm:text-sm font-bold border space-y-2 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800';
+        } else if (type === 'error') {
+          box.className =
+            'rounded-2xl p-4 text-xs sm:text-sm font-bold border space-y-2 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 border-rose-200 dark:border-rose-800';
+        } else {
+          box.className =
+            'rounded-2xl p-4 text-xs sm:text-sm font-bold border space-y-2 bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-200 border-sky-200 dark:border-sky-800';
+        }
+
+        box.innerHTML = '';
+        const p = document.createElement('p');
+        p.textContent = text;
+        box.appendChild(p);
+
+        if (mailtoHref) {
+          const a = document.createElement('a');
+          a.href = mailtoHref;
+          a.className =
+            'inline-block px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-700 hover:bg-emerald-800 text-white transition';
+          a.textContent = `mailto:${RECIPIENT_EMAIL}`;
+          box.appendChild(a);
+        }
+      }
+
+      function buildProposalSummaryText() {
+        const name = (document.getElementById('p-name')?.value || '').trim();
+        const email = (document.getElementById('p-email')?.value || '').trim();
+        const phone = (document.getElementById('p-phone')?.value || '').trim();
+        const sector = document.getElementById('p-sector')?.value || '';
+        const service = document.getElementById('p-service')?.value || '';
+        const timeline = document.getElementById('p-timeline')?.value || '';
+        const deliverable = document.getElementById('p-deliverable')?.value || '';
+        const scope = (document.getElementById('p-scope')?.value || '').trim();
+
+        return [
+          'Type: Technical & Financial Proposal Request',
+          `Entity / Name: ${name}`,
+          `Email: ${email}`,
+          `Phone/WhatsApp: ${phone || '-'}`,
+          `Sector: ${sector}`,
+          `Service Domain: ${service}`,
+          `Target Timeline: ${timeline}`,
+          `Proposal Type: ${deliverable}`,
+          `Scope & Deliverables: ${scope}`,
+        ].join('\n');
+      }
+
+      function buildAdvisorySummaryText() {
+        const name = (document.getElementById('a-name')?.value || '').trim();
+        const email = (document.getElementById('a-email')?.value || '').trim();
+        const phone = (document.getElementById('a-phone')?.value || '').trim();
+        const level = document.getElementById('a-level')?.value || '';
+        const date = document.getElementById('a-date')?.value || '';
+        const format = document.getElementById('a-format')?.value || '';
+        const brief = (document.getElementById('a-brief')?.value || '').trim();
+
+        return [
+          'Type: Spatial Advisory Booking',
+          `Client / Organization: ${name}`,
+          `Email: ${email}`,
+          `Phone/WhatsApp: ${phone || '-'}`,
+          `Advisory Level: ${level}`,
+          `Preferred Date: ${date}`,
+          `Session Format: ${format}`,
+          `Brief: ${brief}`,
+        ].join('\n');
+      }
+
+      function buildCourseSummaryText() {
+        const name = (document.getElementById('c-name')?.value || '').trim();
+        const email = (document.getElementById('c-email')?.value || '').trim();
+        const phone = (document.getElementById('c-phone')?.value || '').trim();
+        const category = document.getElementById('c-category')?.value || '';
+        const org = document.getElementById('c-org')?.value || '';
+        const month = document.getElementById('c-month')?.value || '';
+        const mode = document.getElementById('c-mode')?.value || '';
+        const notes = (document.getElementById('c-notes')?.value || '').trim();
+
+        return [
+          'Type: Course Application (ArcGIS Pro — 20h / 5d)',
+          `Full Name: ${name}`,
+          `Email: ${email}`,
+          `Phone/WhatsApp: ${phone || '-'}`,
+          `Category: ${category}`,
+          `Organization: ${org}`,
+          `Preferred Month: ${month}`,
+          `Attendance Mode: ${mode}`,
+          `Notes: ${notes || '-'}`,
+        ].join('\n');
+      }
+
+      function updateMailtoLinks() {
+        const proposalMail = document.getElementById('btn-mailto-proposal');
+        if (proposalMail) {
+          const subject = encodeURIComponent('طلب عرض فني ومالي — DR. REDAR GIS Consultant');
+          const body = encodeURIComponent(buildProposalSummaryText());
+          proposalMail.href = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
+        }
+
+        const advisoryMail = document.getElementById('btn-mailto-advisory');
+        if (advisoryMail) {
+          const subject = encodeURIComponent('طلب حجز استشارة مكانية — DR. REDAR GIS Consultant');
+          const body = encodeURIComponent(buildAdvisorySummaryText());
+          advisoryMail.href = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
+        }
+
+        const courseMail = document.getElementById('btn-mailto-course');
+        if (courseMail) {
+          const subject = encodeURIComponent('طلب تسجيل في دورة ArcGIS Pro التدريبية');
+          const body = encodeURIComponent(buildCourseSummaryText());
+          courseMail.href = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
+        }
+      }
+
+      function copyTextToClipboard(text) {
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          showFeedbackMessage('info', t.copiedSuccess);
+        } catch (err) {
+          showFeedbackMessage('error', t.sentFallback, `mailto:${RECIPIENT_EMAIL}`);
+        }
+      }
+
+      async function handleFormSubmission(formEl, kind) {
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+
+        if (kind === 'proposal') {
+          const nameVal = (document.getElementById('p-name')?.value || '').trim();
+          const emailVal = (document.getElementById('p-email')?.value || '').trim();
+          const timelineVal = (document.getElementById('p-timeline')?.value || '').trim();
+          const scopeVal = (document.getElementById('p-scope')?.value || '').trim();
+          if (!nameVal || !emailVal || !timelineVal || !scopeVal) {
+            showFeedbackMessage('error', t.requiredFieldsError);
+            return;
+          }
+        } else if (kind === 'advisory') {
+          const nameVal = (document.getElementById('a-name')?.value || '').trim();
+          const emailVal = (document.getElementById('a-email')?.value || '').trim();
+          const dateVal = (document.getElementById('a-date')?.value || '').trim();
+          const briefVal = (document.getElementById('a-brief')?.value || '').trim();
+          if (!nameVal || !emailVal || !dateVal || !briefVal) {
+            showFeedbackMessage('error', t.requiredFieldsError);
+            return;
+          }
+        } else {
+          const nameVal = (document.getElementById('c-name')?.value || '').trim();
+          const emailVal = (document.getElementById('c-email')?.value || '').trim();
+          const monthVal = (document.getElementById('c-month')?.value || '').trim();
+          if (!nameVal || !emailVal || !monthVal) {
+            showFeedbackMessage('error', t.requiredFieldsError);
+            return;
+          }
+        }
+
+        updateMailtoLinks();
+        const mailtoHref =
+          kind === 'proposal'
+            ? document.getElementById('btn-mailto-proposal')?.href || `mailto:${RECIPIENT_EMAIL}`
+            : kind === 'advisory'
+            ? document.getElementById('btn-mailto-advisory')?.href || `mailto:${RECIPIENT_EMAIL}`
+            : document.getElementById('btn-mailto-course')?.href || `mailto:${RECIPIENT_EMAIL}`;
+
+        showFeedbackMessage('info', t.sendingText);
+
+        try {
+          const formData = new FormData(formEl);
+          const payload = {};
+          formData.forEach((v, k) => {
+            payload[k] = v;
+          });
+
+          const response = await fetch(formEl.action, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          if (response.ok) {
+            formEl.reset();
+            updateMailtoLinks();
+            showFeedbackMessage('success', t.sentSuccess, mailtoHref);
+          } else {
+            showFeedbackMessage('info', t.sentFallback, mailtoHref);
+          }
+        } catch (err) {
+          showFeedbackMessage('info', t.sentFallback, mailtoHref);
+        }
+      }
+
+      function bindEvents() {
+        const langSelect = document.getElementById('lang-select');
+        if (langSelect) {
+          langSelect.addEventListener('change', (e) => {
+            const nextLang = e.target.value;
+            if (TRANSLATIONS[nextLang]) {
+              state.lang = nextLang;
+              saveState();
+              renderAll();
+            }
+          });
+        }
+
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const currentlyDark = document.documentElement.classList.contains('dark');
+            applyTheme(!currentlyDark);
+          });
+        }
+
+        const printBtn = document.getElementById('print-pdf-btn');
+        if (printBtn) {
+          printBtn.addEventListener('click', () => {
+            window.print();
+          });
+        }
+
+        const scrollTopBtn = document.getElementById('scroll-to-top-btn');
+        if (scrollTopBtn) {
+          scrollTopBtn.addEventListener('click', () => {
+            setAdvisoryDropdownOpen(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        window.addEventListener('scroll', () => {
+          updateScrollToTopButton();
+          if (isAdvisoryMenuOpen) {
+            positionAdvisoryDropdownMenu();
+          }
+        }, { passive: true });
+
+        document.querySelectorAll('[data-page-link]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const targetPage = el.getAttribute('data-page-link');
+            navigateToPage(targetPage, { scroll: true, updateHash: true });
+          });
+        });
+
+        document.getElementById('advisory-main-nav-btn')?.addEventListener('click', () => {
+          navigateToPage('advisory', { scroll: true, updateHash: true });
+        });
+
+        document.getElementById('advisory-arrow-toggle-btn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setAdvisoryDropdownOpen(!isAdvisoryMenuOpen);
+        });
+
+        document.addEventListener('click', (e) => {
+          const wrapper = document.getElementById('advisory-dropdown-wrapper');
+          const menu = document.getElementById('advisory-levels-dropdown-menu');
+          const clickedInsideWrapper = wrapper && wrapper.contains(e.target);
+          const clickedInsideMenu = menu && menu.contains(e.target);
+          if (isAdvisoryMenuOpen && !clickedInsideWrapper && !clickedInsideMenu) {
+            setAdvisoryDropdownOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && isAdvisoryMenuOpen) {
+            setAdvisoryDropdownOpen(false);
+          }
+        });
+
+        document.getElementById('hero-proposal-cta')?.addEventListener('click', () => {
+          scrollToBookingForm('proposal');
+        });
+
+        document.getElementById('hero-secondary-cta')?.addEventListener('click', () => {
+          scrollToBookingForm('advisory');
+        });
+
+        document.getElementById('hero-primary-cta')?.addEventListener('click', () => {
+          navigateToPage('curriculum', { scroll: true, updateHash: true });
+        });
+
+        document.getElementById('btn-open-advisory-from-home')?.addEventListener('click', () => {
+          navigateToPage('advisory', { scroll: true, updateHash: true });
+        });
+
+        document.getElementById('btn-jump-booking')?.addEventListener('click', () => {
+          scrollToBookingForm('proposal');
+        });
+
+        document.getElementById('curriculum-enroll-btn')?.addEventListener('click', () => {
+          scrollToBookingForm('course');
+        });
+
+        document.getElementById('tab-proposal-form')?.addEventListener('click', () => {
+          switchFormTab('proposal', { focusFirst: true });
+        });
+
+        document.getElementById('tab-advisory-form')?.addEventListener('click', () => {
+          switchFormTab('advisory', { focusFirst: true });
+        });
+
+        document.getElementById('tab-course-form')?.addEventListener('click', () => {
+          switchFormTab('course', { focusFirst: true });
+        });
+
+        ['score-practical', 'score-project', 'score-attendance'].forEach((id) => {
+          const input = document.getElementById(id);
+          if (input) {
+            input.addEventListener('input', () => {
+              renderCalculator();
+              saveState();
+            });
+          }
+        });
+
+        const proposalForm = document.getElementById('proposal-request-form');
+        if (proposalForm) {
+          proposalForm.addEventListener('input', updateMailtoLinks);
+          proposalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleFormSubmission(proposalForm, 'proposal');
+          });
+        }
+
+        const advisoryForm = document.getElementById('advisory-booking-form');
+        if (advisoryForm) {
+          advisoryForm.addEventListener('input', updateMailtoLinks);
+          advisoryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleFormSubmission(advisoryForm, 'advisory');
+          });
+        }
+
+        const courseForm = document.getElementById('course-application-form');
+        if (courseForm) {
+          courseForm.addEventListener('input', updateMailtoLinks);
+          courseForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleFormSubmission(courseForm, 'course');
+          });
+        }
+
+        document.getElementById('btn-copy-proposal')?.addEventListener('click', () => {
+          copyTextToClipboard(buildProposalSummaryText());
+        });
+
+        document.getElementById('btn-copy-advisory')?.addEventListener('click', () => {
+          copyTextToClipboard(buildAdvisorySummaryText());
+        });
+
+        document.getElementById('btn-copy-course')?.addEventListener('click', () => {
+          copyTextToClipboard(buildCourseSummaryText());
+        });
+
+        window.addEventListener('resize', () => {
+          applyMobilePageVisibility();
+          if (isAdvisoryMenuOpen) {
+            positionAdvisoryDropdownMenu();
+          }
+        });
+
+        window.addEventListener('hashchange', () => {
+          const hashKey = (window.location.hash || '').replace('#', '').trim();
+          if (VALID_PAGES.includes(hashKey)) {
+            navigateToPage(hashKey, { scroll: true, updateHash: false });
+          } else if (hashKey === 'booking-portal') {
+            scrollToBookingForm();
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        loadState();
+
+        const initialHash = (window.location.hash || '').replace('#', '').trim();
+        if (VALID_PAGES.includes(initialHash)) {
+          state.activePage = initialHash;
+        } else if (initialHash === 'booking-portal') {
+          state.activePage = 'advisory';
+        } else {
+          state.activePage = 'home';
+        }
+
+        renderAll();
+        updateMailtoLinks();
+        bindEvents();
+
+        if (initialHash === 'booking-portal') {
+          scrollToBookingForm();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
